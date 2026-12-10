@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nails — VOG Beauty Salon</title>
+  <meta name="description" content="Beautiful hands and feet, finished to the last detail. Sit back in a calm, spotless space while our nail artists shape, care and polish.">
+
+  <!-- phones: the browser bar takes the page's cream; the page always shows as
+       designed (some phones and apps would otherwise darken it on their own); and
+       phone numbers are linked where the page links them, not guessed at -->
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-vog.svg">
+  
+</head>
+<body class="inner">
+
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html#top" class="nav__logo" aria-label="VOG home" data-i18n-aria="a11y.home">
+        <img class="nav__logo-img" src="../assets/logo-vog.svg" alt="VOG" data-i18n-alt="a11y.vog">
+      </a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-aria="a11y.navPrimary">
+        <a href="../index.html#services" class="nav__link" data-nav data-i18n="nav.services">Services</a>
+        <a href="../index.html#menu" class="nav__link" data-nav data-i18n="nav.menu">Menu</a>
+        <a href="../index.html#team" class="nav__link" data-nav data-i18n="nav.team">Team</a>
+        <a href="../index.html#lookbook" class="nav__link" data-nav data-i18n="nav.lookbook">Lookbook</a>
+        <a href="../index.html#locations" class="nav__link" data-nav data-i18n="nav.locations">Locations</a>
+      </nav>
+      <div class="nav__actions">
+        <!-- language switch: /ar is this same page in Arabic (js/i18n.js flips it back to English there) -->
+        <a href="../ar/services/nails.html" class="nav__lang" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+        <!-- opens the branch chooser below (WhatsApp) once the branches have phone numbers, or
+             goes to the booking link once the admin has one (js/cms.js). Until then, and
+             without JavaScript, it goes to the Contact page. -->
+        <a href="../contact.html" class="btn btn--small" data-magnetic data-book>
+          <span class="btn__label" data-i18n="nav.join">Book Now</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <nav class="mmenu__links" aria-label="Mobile" data-i18n-aria="a11y.navMobile">
+      <a href="../index.html#services" class="mmenu__link" data-i18n="nav.services">Services</a>
+      <a href="../index.html#menu" class="mmenu__link" data-i18n="nav.menu">Menu</a>
+      <a href="../index.html#team" class="mmenu__link" data-i18n="nav.team">Team</a>
+      <a href="../index.html#lookbook" class="mmenu__link" data-i18n="nav.lookbook">Lookbook</a>
+      <a href="../index.html#locations" class="mmenu__link" data-i18n="nav.locations">Locations</a>
+      <a href="../ar/services/nails.html" class="mmenu__link mmenu__link--ar" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+    </nav>
+    <div class="mmenu__foot">
+      <p data-i18n="mmenu.foot">Riyadh · Khobar</p>
+    </div>
+  </div>
+
+  <!-- ══════════ BOOK ON WHATSAPP ══════════ -->
+  <!-- Opened by every [data-book] button (js/main.js). Each row is a WhatsApp chat
+       with one branch; the link is built from that branch's phone number, the one
+       staff type in under Locations. A branch without a number is left out, and
+       while no branch has one the buttons go to the Contact page instead. Once the
+       admin has a booking link, the buttons go there and this is never shown. -->
+  <dialog class="book" id="bookDialog" aria-labelledby="bookTitle">
+    <div class="book__panel">
+      <button class="book__close" type="button" aria-label="Close" data-i18n-aria="bk.close" data-book-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="book__eyebrow" data-i18n="bk.eyebrow">Book on WhatsApp</p>
+      <h2 class="book__title" id="bookTitle" data-i18n="bk.title">Choose your branch</h2>
+      <p class="book__sub" data-i18n="bk.sub">Pick a branch and we'll open a WhatsApp chat with its team.</p>
+      <ul class="book__list">
+        <li>
+          <a class="book__branch" href="https://wa.me/966537222873" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.qurtoba">Qurtoba</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t1">+966 53 722 2873</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966546831128" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.olaya">Olaya</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t2">+966 54 683 1128</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966552661480" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.khobar">Khobar</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t3">+966 55 266 1480</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  
+  <main id="top">
+
+    <section class="phero">
+      <div class="phero__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container phero__inner">
+        <div class="phero__content">
+          <a class="phero__back" href="../index.html#services" data-hero-fade><span class="arr arr--back" aria-hidden="true">←</span>All services</a>
+          <p class="section-head__eyebrow" data-hero-fade>Services · 04</p>
+          <h1 class="phero__title" data-hero-fade>Nails</h1>
+          <p class="phero__lead" data-hero-fade>Beautiful hands and feet, finished to the last detail. Sit back in a calm, spotless space while our nail artists shape, care and polish.</p>
+          <div class="phero__cta" data-hero-fade>
+            <!-- opens the WhatsApp branch chooser when the branches have numbers (js/main.js) -->
+            <a href="../contact.html?interest=nails" class="btn btn--gradient" data-magnetic data-book>
+              <span class="btn__label">Book this service</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="../index.html#menu" class="btn btn--ghost" data-magnetic>
+              <span class="btn__label">See the full menu</span>
+            </a>
+          </div>
+        </div>
+        <div class="phero__poster" data-hero-fade aria-hidden="true">
+          <div class="card__bg card__bg--4"></div>
+          <span class="phero__num">04</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec has-halo">
+      <div class="halo" aria-hidden="true"><span class="halo__orb halo__orb--a"></span><span class="halo__orb halo__orb--b"></span><span class="halo__orb halo__orb--c"></span><span class="halo__orb halo__orb--d"></span></div>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">Your visit</p>
+          <h2 class="section-head__title"><span>What to</span> <span class="u-serif-italic u-gradient">expect.</span></h2>
+        </header>
+        <div class="pillars">
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--flame" aria-hidden="true"></div>
+            <span class="pillar__index">01</span>
+            <h3 class="pillar__title">Careful preparation</h3>
+            <p class="pillar__text">Shaping, cuticle care and a gentle soak, with tools sterilised for every guest.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--crimson" aria-hidden="true"></div>
+            <span class="pillar__index">02</span>
+            <h3 class="pillar__title">Colour that lasts</h3>
+            <p class="pillar__text">Classic polish, gel or extensions, in a wide range of shades from soft neutrals to bold colour.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--amber" aria-hidden="true"></div>
+            <span class="pillar__index">03</span>
+            <h3 class="pillar__title">The finishing touch</h3>
+            <p class="pillar__text">Nail art, French tips and a nourishing hand or foot massage to finish.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container pabout" data-reveal>
+        <div class="pabout__text">
+          <p class="section-head__eyebrow">About this service</p>
+          <p class="pabout__body">From a quick shape-and-polish to a full spa manicure and pedicure, nail care at VOG is unhurried and precise. Bring a picture of the design you like, or let our nail artists suggest something that suits the season and your style.</p>
+        </div>
+        <ul class="chips"><li>Manicure</li><li>Pedicure</li><li>Gel polish</li><li>Extensions</li><li>Nail art</li><li>Spa pedicure</li></ul>
+      </div>
+    </section>
+
+    <section class="psec has-halo">
+      <div class="halo" aria-hidden="true"><span class="halo__orb halo__orb--a"></span><span class="halo__orb halo__orb--b"></span><span class="halo__orb halo__orb--c"></span><span class="halo__orb halo__orb--d"></span></div>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">Service Menu</p>
+          <h2 class="section-head__title"><span>On the</span> <span class="u-serif-italic u-gradient">menu.</span></h2>
+        </header>
+        <div class="smenu__list">
+          <article class="treat" style="--i: 0">
+            <span class="treat__num" aria-hidden="true">01</span>
+            <div class="treat__body">
+              <h3 class="treat__name">Classic Manicure</h3>
+              <p class="treat__note">Shape, cuticle care and polish</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">40 min</span></div>
+          </article>
+          <article class="treat" style="--i: 1">
+            <span class="treat__num" aria-hidden="true">02</span>
+            <div class="treat__body">
+              <h3 class="treat__name">Gel Manicure</h3>
+              <p class="treat__note">Long-lasting gel colour</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">50 min</span></div>
+          </article>
+          <article class="treat" style="--i: 2">
+            <span class="treat__num" aria-hidden="true">03</span>
+            <div class="treat__body">
+              <h3 class="treat__name">Classic Pedicure</h3>
+              <p class="treat__note">Soak, care and polish</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">50 min</span></div>
+          </article>
+          <article class="treat" style="--i: 3">
+            <span class="treat__num" aria-hidden="true">04</span>
+            <div class="treat__body">
+              <h3 class="treat__name">Spa Pedicure</h3>
+              <p class="treat__note">Scrub, mask and massage</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">70 min</span></div>
+          </article>
+          <article class="treat" style="--i: 4">
+            <span class="treat__num" aria-hidden="true">05</span>
+            <div class="treat__body">
+              <h3 class="treat__name">Nail Art</h3>
+              <p class="treat__note">Per design, on any manicure</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">20 min</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pcta">
+      <div class="pcta__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container pcta__inner" data-reveal>
+        <h2 class="pcta__title"><span>Ready for</span> <span class="u-serif-italic u-gradient">your appointment?</span></h2>
+        <p class="pcta__sub">Send us a message — we'll help you choose the right service and find a time that suits you.</p>
+        <div class="pcta__actions">
+          <a href="../contact.html?interest=nails" class="btn btn--gradient btn--large" data-magnetic>
+            <span class="btn__label">Enquire now</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="tel:+966537222873" class="btn btn--ghost">
+            <span class="btn__label">Call Qurtoba</span>
+          </a>
+          <a href="tel:+966546831128" class="btn btn--ghost">
+            <span class="btn__label">Call Olaya</span>
+          </a>
+          <a href="tel:+966552661480" class="btn btn--ghost">
+            <span class="btn__label">Call Khobar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">Keep exploring</p>
+          <h2 class="section-head__title"><span>More</span> <span class="u-serif-italic u-gradient">services.</span></h2>
+        </header>
+        <div class="bento bento--row">
+          <a href="makeup.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--5" aria-hidden="true"></div>
+            <span class="card__num">05</span>
+            <div class="card__body">
+              <h3 class="card__title">Makeup &amp; Lashes</h3>
+              <p class="card__text">From a soft daytime look to full evening glamour, with lashes and brows to match.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="bridal.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--6" aria-hidden="true"></div>
+            <span class="card__num">06</span>
+            <div class="card__body">
+              <h3 class="card__title">Bridal</h3>
+              <p class="card__text">Hair and makeup for the bride and her party, planned with you from trial to the day.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="hair-styling.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--1" aria-hidden="true"></div>
+            <span class="card__num">01</span>
+            <div class="card__body">
+              <h3 class="card__title">Hair Styling</h3>
+              <p class="card__text">Cuts, blow-dries and occasion styling shaped around your face, your hair and your day.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__watermark" aria-hidden="true">Vog</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logochip">
+          <img src="../assets/logo.svg" alt="VOG Coiffure &amp; Spectrum" data-i18n-alt="a11y.logo">
+        </span>
+        <p class="footer__mission" data-cms="ft.mission">
+          A beauty salon for women in Riyadh and Khobar, devoted to hair, nails and makeup.
+        </p>
+        <!-- shown once the admin has an Instagram handle and link (Content → Footer & social) -->
+        <a class="footer__ig" href="../contact.html" target="_blank" rel="noopener" data-magnetic data-cms-href="ft.igUrl" data-cms-show="ft.igUrl" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr" data-cms="ft.igHandle"></span>
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Footer — Explore" data-i18n-aria="a11y.footExplore">
+        <h4 data-i18n="ft.explore">Explore</h4>
+        <a href="../index.html#services" data-i18n="nav.services">Services</a>
+        <a href="../index.html#menu" data-i18n="nav.menu">Menu</a>
+        <a href="../index.html#team" data-i18n="nav.team">Team</a>
+        <a href="../index.html#lookbook" data-i18n="nav.lookbook">Lookbook</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer — Visit" data-i18n-aria="a11y.footVisit">
+        <h4 data-i18n="ft.visit">Visit</h4>
+        <a href="../index.html#locations" data-i18n="lo.qurtoba">Qurtoba</a>
+        <a href="../index.html#locations" data-i18n="lo.olaya">Olaya</a>
+        <a href="../index.html#locations" data-i18n="lo.khobar">Khobar</a>
+        <a href="../contact.html" data-i18n="ft.contact">Contact</a>
+      </nav>
+      <div class="footer__col">
+        <h4 data-i18n="ft.hours">Hours</h4>
+        <p data-cms="fh.1">Sun – Thu · 9 AM – 9 PM</p>
+        <p data-cms="fh.2">Sat · 9 AM – 2 PM</p>
+        <p class="footer__muted" data-cms="fh.3">Fri · Closed</p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p data-i18n="ft.copy">© 2026 VOG Beauty Salon. All rights reserved.</p>
+      <p class="footer__muted" data-i18n="ft.place">Riyadh &amp; Khobar, Saudi Arabia</p>
+    </div>
+  </footer>
+  
+
+  <script>window.__ALT__ = "/ar/services/nails"; window.__CMS__ = {"hero.eyebrow":"Beauty Salon","hero.cities":"Riyadh, Khobar","hero.title1":"Your beauty,","hero.title2":"beautifully done.","hero.sub":"A salon for women in Riyadh and Khobar — hair, nails and makeup by a team that listens first and takes its time.","hero.cta1":"Explore Services","hero.cta2":"See the Menu","hero.img":"","hero.cap":"Your chair is waiting","ab.sub":"We believe beauty should feel unhurried. Sit back, tell us what you have in mind, and leave feeling like the best version of yourself.","ab.p1Title":"Hair","ab.p1Text":"Cuts, colour and care for every texture — from an everyday blow-dry to a complete change of look.","ab.p2Title":"Nails","ab.p2Text":"Manicures, pedicures and nail art, finished with precision in a calm, spotless space.","ab.p3Title":"Makeup","ab.p3Text":"Soft and natural or full glamour — makeup, lashes and brows for the day, the evening and the wedding.","sv.t1":"Hair Styling","sv.x1":"Cuts, blow-dries and occasion styling shaped around your face, your hair and your day.","sv.t2":"Hair Colour","sv.x2":"Balayage, highlights and full colour — luminous shades, mixed for you.","sv.t3":"Hair Care","sv.x3":"Keratin, protein and deep-repair rituals that bring back softness and shine.","sv.t4":"Nails","sv.x4":"Manicures, pedicures, gel and nail art, finished to the last detail.","sv.t5":"Makeup & Lashes","sv.x5":"From a soft daytime look to full evening glamour, with lashes and brows to match.","sv.t6":"Bridal","sv.x6":"Hair and makeup for the bride and her party, planned with you from trial to the day.","bk.url":"","mn.sub":"Choose a service to see what we offer. Not sure what to book? Send us a message and we'll guide you.","mn.cta":"Book Your Appointment","tm.sub":"Specialists in every craft, working as one team around you.","tm.n1":"Senior Stylist","tm.r1":"Cuts & Styling","tm.i1":"","tm.n2":"Colour Specialist","tm.r2":"Balayage & Highlights","tm.i2":"","tm.n3":"Hair Therapist","tm.r3":"Keratin & Treatments","tm.i3":"","tm.n4":"Nail Artist","tm.r4":"Manicure & Nail Art","tm.i4":"","tm.n5":"Makeup Artist","tm.r5":"Evening & Bridal","tm.i5":"","tm.n6":"Lash & Brow Artist","tm.r6":"Lashes, Brows & Threading","tm.i6":"","lk.sub":"A few favourites from the salon. Hover or tap a look to bring it forward.","lk.c1":"Soft waves","lk.i1":"","lk.c2":"French nails","lk.i2":"","lk.c3":"Balayage","lk.i3":"","lk.c4":"Bridal updo","lk.i4":"","lk.c5":"Evening glam","lk.i5":"","lk.c6":"Nail art","lk.i6":"","lk.c7":"Sleek bob","lk.i7":"","rv.q1":"","rv.n1":"","rv.q2":"","rv.n2":"","rv.q3":"","rv.n3":"","rv.q4":"","rv.n4":"","rv.q5":"","rv.n5":"","lo.a1":"Said Ibn Zayd Rd, Riyadh 13244","lo.t1":"+966 53 722 2873","lo.a2":"Behind Jarir Bookstore, Olaya Street, Riyadh","lo.t2":"+966 54 683 1128","lo.a3":"7484 Imam Ahmad bin Hambal St, Qurtoba, Al Khobar 34235","lo.t3":"+966 55 266 1480","hr.d1":"Sunday — Thursday","hr.t1":"9:00 AM — 9:00 PM","hr.d2":"Saturday","hr.t2":"9:00 AM — 2:00 PM","hr.d3":"Friday","hr.t3":"Closed","fh.1":"Sun – Thu · 9 AM – 9 PM","fh.2":"Sat · 9 AM – 2 PM","fh.3":"Fri · Closed","ft.mission":"A beauty salon for women in Riyadh and Khobar, devoted to hair, nails and makeup.","ft.igHandle":"","ft.igUrl":"","sp1.lead":"A great cut starts with a conversation. We look at the shape of your face, the texture of your hair and how you like to wear it — then cut and style to suit your everyday life.","sp1.h1t":"Consultation first","sp1.h1x":"Every appointment begins with a chat about your hair, your routine and the look you have in mind.","sp1.h2t":"Cut to suit you","sp1.h2x":"Precise cutting that works with your natural texture, so your style keeps its shape between visits.","sp1.h3t":"A finish that lasts","sp1.h3x":"A blow-dry or styled finish, with simple tips for recreating the look at home.","sp1.about":"From a quick trim and blow-dry to a complete restyle or an updo for a special evening, our stylists take the time to get it right. Tell us about the occasion and we will suggest the cut and finish that suit you best.","sp1.tags":"Cut & blow-dry, Restyle, Blow-dry, Updos, Occasion styling, Fringe trim","sp2.lead":"Colour that looks as if it was always yours. From soft, sun-kissed lights to a complete change of shade, every colour is mixed for you and applied with care.","sp2.h1t":"Shade consultation","sp2.h1x":"We look at your skin tone, your natural colour and how much upkeep you want before we mix anything.","sp2.h2t":"Placed by hand","sp2.h2x":"Balayage, highlights and lowlights placed by hand for depth, movement and a natural grow-out.","sp2.h3t":"Shine and condition","sp2.h3x":"Toners, glosses and bond-care treatments keep coloured hair glossy and strong.","sp2.about":"Whether you want to cover greys, brighten your natural shade or try something new, our colourists plan your colour around the health of your hair. We recommend a short consultation before your first colour appointment.","sp2.tags":"Balayage, Highlights, Full colour, Root touch-up, Toner & gloss, Colour correction","sp3.lead":"Healthy hair is the best foundation for any style. Our treatments restore softness, strength and shine — whether your hair is dry, coloured or simply in need of a rest.","sp3.h1t":"A close look first","sp3.h1x":"We check your hair and scalp first, then choose the treatment that answers what they actually need.","sp3.h2t":"Deep repair","sp3.h2x":"Keratin, protein and moisture rituals that smooth frizz and rebuild hair from within.","sp3.h3t":"Scalp to ends","sp3.h3x":"Scalp care and nourishing masks, finished with a relaxing wash and blow-dry.","sp3.about":"Heat, colour and the climate all take their toll. A course of treatments — or a single deep-conditioning ritual before an event — brings back softness and manageability. Your stylist will also suggest a simple routine to keep the results going at home.","sp3.tags":"Keratin, Protein treatment, Deep conditioning, Scalp care, Hair spa, Bond repair","sp4.lead":"Beautiful hands and feet, finished to the last detail. Sit back in a calm, spotless space while our nail artists shape, care and polish.","sp4.h1t":"Careful preparation","sp4.h1x":"Shaping, cuticle care and a gentle soak, with tools sterilised for every guest.","sp4.h2t":"Colour that lasts","sp4.h2x":"Classic polish, gel or extensions, in a wide range of shades from soft neutrals to bold colour.","sp4.h3t":"The finishing touch","sp4.h3x":"Nail art, French tips and a nourishing hand or foot massage to finish.","sp4.about":"From a quick shape-and-polish to a full spa manicure and pedicure, nail care at VOG is unhurried and precise. Bring a picture of the design you like, or let our nail artists suggest something that suits the season and your style.","sp4.tags":"Manicure, Pedicure, Gel polish, Extensions, Nail art, Spa pedicure","sp5.lead":"Makeup that looks like you, on your best day. Soft and natural or full glamour — designed around your features, your outfit and the occasion.","sp5.h1t":"Designed for you","sp5.h1x":"We talk through the occasion, your outfit and the look you love before we pick up a brush.","sp5.h2t":"Skin first","sp5.h2x":"Careful skin preparation, so your makeup sits beautifully and lasts through the evening.","sp5.h3t":"Eyes that frame","sp5.h3x":"Lashes and brows shaped and finished to bring the whole look together.","sp5.about":"Whether it is an engagement, a graduation, a wedding you are attending or simply an evening out, our makeup artists create a look that photographs beautifully and feels comfortable to wear. Lash and brow services can be added to any appointment.","sp5.tags":"Day makeup, Evening makeup, Lash extensions, Lash lift, Brow shaping, Brow tint","sp6.lead":"Your wedding look, planned with you from the first trial to the final touch. Hair and makeup for the bride — and for the people celebrating beside her.","sp6.h1t":"A trial first","sp6.h1x":"We design and test your hair and makeup ahead of the day, so there are no surprises.","sp6.h2t":"A calm morning","sp6.h2x":"A timeline planned around your day, with a team that keeps everything unhurried.","sp6.h3t":"Your whole party","sp6.h3x":"Styling for mothers, sisters and friends, so everyone is ready together.","sp6.about":"Bridal bookings are made by consultation. Tell us your date, your dress and the look you have in mind, and we will put together a package for you and your party — including a trial, the day itself, and nail and skin preparation in the weeks before.","sp6.tags":"Bridal hair, Bridal makeup, Trial session, Henna night, Bridal party, Pre-wedding care","ct.lead":"Questions about a service, or ready to book? Send us a message with the branch and the service you have in mind, and our team will get back to you."};</script>
+  <script src="../js/cms.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/menu.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+  
+<script>
+/* review copy: point links set by the page's scripts at this folder's files */
+(function linkFixer(cfg) {
+  function fix(v) {
+    if (!v || v.charAt(0) !== "/" || v.charAt(1) === "/") return v;
+    var m = /^([^?#]*)([^#]*)(.*)$/.exec(v);
+    var p = m[1].replace(/\/+$/, "") || "/";
+    var tail = m[2] + m[3];
+    var r = cfg.redirects[p];
+    if (r) { p = r.path; tail = m[2] + (m[3] || r.hash); }
+    if (cfg.pages[p]) return cfg.root + cfg.pages[p] + tail;
+    if (/^\/(css|js|assets|uploads)\//.test(p)) return cfg.root + p.slice(1) + tail;
+    return v;
+  }
+  function attr(el, name) {
+    var v = el.getAttribute(name);
+    var f = fix(v);
+    if (f !== v) el.setAttribute(name, f);
+  }
+  function sweep(root) {
+    root.querySelectorAll("[href], [src]").forEach(function (el) {
+      if (el.hasAttribute("href")) attr(el, "href");
+      if (el.hasAttribute("src")) attr(el, "src");
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      if (el.getAttribute("href") !== cfg.alt) el.setAttribute("href", cfg.alt);
+    });
+  }
+  sweep(document);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === "attributes") { attr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute("href")) attr(n, "href");
+        if (n.hasAttribute("src")) attr(n, "src");
+        sweep(n);
+      });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["href", "src"] });
+})({"root":"../","alt":"../ar/services/nails.html","pages":{"/":"index.html","/ar":"ar/index.html","/contact":"contact.html","/services/hair-styling":"services/hair-styling.html","/services/nails":"services/nails.html","/services/makeup":"services/makeup.html","/services/hair-colour":"services/hair-colour.html","/services/hair-care":"services/hair-care.html","/services/bridal":"services/bridal.html","/ar/contact":"ar/contact.html","/ar/services/hair-styling":"ar/services/hair-styling.html","/ar/services/nails":"ar/services/nails.html","/ar/services/makeup":"ar/services/makeup.html","/ar/services/hair-colour":"ar/services/hair-colour.html","/ar/services/hair-care":"ar/services/hair-care.html","/ar/services/bridal":"ar/services/bridal.html"},"redirects":{}});
+</script>
+</body>
+</html>

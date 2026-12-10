@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectrum &amp; VOG — Website previews · Presence Creative</title>
+  <meta name="description" content="Preview the new Spectrum and VOG websites, in English and Arabic.">
+  <!-- previews for the client, not for search engines (see also robots.txt) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spectrum &amp; VOG — Website previews">
+  <meta property="og:description" content="Preview the new Spectrum and VOG websites, in English and Arabic.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cb0e11'/%3E%3Cstop offset='.55' stop-color='%23f04404'/%3E%3Cstop offset='1' stop-color='%23fc780d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-style='italic' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0d0b;
+      --text: #2b2018;
+      --text-soft: #7c6a5c;
+      --cream: #fcfbf9;
+      --cream-deep: #f6efe6;
+      --line: #ead9c4;
+      --bronze: #b57d47;
+      --crimson: #cb0e11;
+      --flame: #f04404;
+      --amber: #fc780d;
+      --grad: linear-gradient(100deg, var(--crimson), var(--flame) 55%, var(--amber));
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      text-align: center;
+    }
+    [lang="ar"] { font-family: var(--arabic); }
+    img { display: block; }
+
+    /* soft warm light drifting behind the page */
+    .glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .glow span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .glow span:nth-child(1) {
+      width: 48vmax; height: 48vmax; left: -16vmax; top: -18vmax;
+      background: radial-gradient(circle, rgba(240, 68, 4, 0.30), rgba(252, 120, 13, 0) 68%);
+    }
+    .glow span:nth-child(2) {
+      width: 44vmax; height: 44vmax; right: -16vmax; bottom: -18vmax;
+      background: radial-gradient(circle, rgba(181, 125, 71, 0.34), rgba(243, 229, 212, 0) 68%);
+      animation-delay: -10s;
+    }
+    @keyframes drift { to { transform: translate3d(5vmax, 4vmax, 0) scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { .glow span { animation: none; } }
+
+    .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+
+    header { padding-block: 1.8rem 0; }
+    .brand {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    main { flex: 1; padding-block: clamp(2.4rem, 8vh, 5.5rem) 3rem; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: 0.6; }
+    h1 {
+      margin-top: 1.1rem;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.25rem, 6.6vw, 4.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    h1 em {
+      font-style: italic;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-inline-end: 0.06em;
+    }
+    .lead {
+      max-width: 32rem;
+      margin: 1.2rem auto 0;
+      font-size: clamp(1rem, 1.7vw, 1.08rem);
+      color: var(--text-soft);
+      text-wrap: pretty;
+    }
+    .lead span { display: block; margin-top: 0.35rem; }
+
+    .sites {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: clamp(1rem, 2.6vw, 1.6rem);
+      max-width: 52rem;
+      margin: clamp(2.4rem, 6vw, 3.6rem) auto 0;
+    }
+    .site {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 1.6rem;
+      box-shadow: 0 34px 64px -44px rgba(43, 32, 24, 0.45);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .site__art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(9.5rem, 24vw, 12.5rem);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .site--spectrum .site__art { background: radial-gradient(130% 120% at 18% 0%, #fff4ec, #fde5d6 55%, #f8d0ba); }
+    .site--vog .site__art { background: radial-gradient(130% 120% at 82% 0%, #fdf9f3, #f4e7d6 55%, #e9d2b5); }
+    .site__logo { width: auto; height: 66%; max-width: 72%; transition: transform 0.6s var(--ease); }
+    .site--vog .site__logo { height: 50%; }
+
+    .site__body { display: flex; flex: 1; flex-direction: column; gap: 0.2rem; padding: 1.5rem 1.4rem 1.6rem; }
+    .site__name { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+    .site__what { margin-top: 0.3rem; font-weight: 500; color: var(--text); }
+    .site__what-ar { color: var(--text-soft); }
+    .site__where { margin-top: 0.4rem; font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); }
+    .site__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: auto; padding-top: 1.3rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.9rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s;
+    }
+    .btn--main { color: #fff; background: var(--grad); box-shadow: 0 14px 26px -14px rgba(240, 68, 4, 0.75); }
+    .btn--alt { color: var(--ink); background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line); font-weight: 500; font-size: 0.98rem; }
+    .btn svg { width: 1rem; height: 1rem; transition: transform 0.3s var(--ease); }
+    .btn:focus-visible { outline: 2px solid var(--flame); outline-offset: 3px; }
+
+    @media (hover: hover) {
+      .site:hover { transform: translateY(-6px); box-shadow: 0 44px 74px -44px rgba(43, 32, 24, 0.55); }
+      .site:hover .site__logo { transform: scale(1.04); }
+      .btn--main:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -14px rgba(240, 68, 4, 0.85); }
+      .btn--main:hover svg { transform: translateX(3px); }
+      .btn--alt:hover { background: var(--cream-deep); }
+    }
+    @media (pointer: coarse) { .btn:active { transform: scale(0.97); } }
+
+    footer { padding-block: 2rem 2.4rem; font-size: 0.8rem; color: var(--text-soft); }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="wrap">
+    <p class="brand">Presence Creative</p>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Website previews</p>
+    <h1>Two sister brands, <em>two&nbsp;websites.</em></h1>
+    <p class="lead">
+      Choose a site to explore. Each one works in English and Arabic, on phones and computers.
+      <span lang="ar" dir="rtl">اختاروا موقعاً لاستكشافه. كل موقع يعمل بالعربية والإنجليزية، على الجوال والكمبيوتر.</span>
+    </p>
+
+    <div class="sites">
+      <article class="site site--spectrum">
+        <div class="site__art">
+          <img class="site__logo" src="assets/logo-spectrum.svg" alt="Spectrum" width="740" height="742">
+        </div>
+        <div class="site__body">
+          <h2 class="site__name">Spectrum</h2>
+          <p class="site__what">Women's wellness centre</p>
+          <p class="site__what-ar" lang="ar" dir="rtl">مركز العافية النسائي</p>
+          <p class="site__where">Riyadh · Khobar</p>
+          <div class="site__links">
+            <a class="btn btn--main" href="spectrum/">
+              Visit the website
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--alt" href="spectrum/ar/" lang="ar" hreflang="ar">العربية</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="site site--vog">
+        <div class="site__art">
+          <img class="site__logo" src="assets/logo-vog.svg" alt="VOG" width="570" height="342">
+        </div>
+        <div class="site__body">
+          <h2 class="site__name">VOG</h2>
+          <p class="site__what">Beauty salon</p>
+          <p class="site__what-ar" lang="ar" dir="rtl">صالون تجميل</p>
+          <p class="site__where">Riyadh · Khobar</p>
+          <div class="site__links">
+            <a class="btn btn--main" href="vog/">
+              Visit the website
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--alt" href="vog/ar/" lang="ar" hreflang="ar">العربية</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="wrap">© 2026 Presence Creative</footer>
+</body>
+</html>

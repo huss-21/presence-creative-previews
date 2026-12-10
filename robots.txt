@@ -1,0 +1,3 @@
+# Previews for the client: keep search engines out until the sites go live on their own domains.
+User-agent: *
+Disallow: /

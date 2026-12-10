@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تصفيف الشعر — صالون فوغ</title>
+  <meta name="description" content="القصّة الجميلة تبدأ بحوار. ننظر إلى شكل وجهكِ وطبيعة شعركِ والطريقة التي تحبين تصفيفه بها — ثم نقصّ ونصفّف بما يلائم حياتكِ اليومية.">
+
+  <!-- phones: the browser bar takes the page's cream; the page always shows as
+       designed (some phones and apps would otherwise darken it on their own); and
+       phone numbers are linked where the page links them, not guessed at -->
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo-vog.svg">
+  
+</head>
+<body class="inner">
+
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html#top" class="nav__logo" aria-label="VOG home" data-i18n-aria="a11y.home">
+        <img class="nav__logo-img" src="../../assets/logo-vog.svg" alt="VOG" data-i18n-alt="a11y.vog">
+      </a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-aria="a11y.navPrimary">
+        <a href="../index.html#services" class="nav__link" data-nav data-i18n="nav.services">Services</a>
+        <a href="../index.html#menu" class="nav__link" data-nav data-i18n="nav.menu">Menu</a>
+        <a href="../index.html#team" class="nav__link" data-nav data-i18n="nav.team">Team</a>
+        <a href="../index.html#lookbook" class="nav__link" data-nav data-i18n="nav.lookbook">Lookbook</a>
+        <a href="../index.html#locations" class="nav__link" data-nav data-i18n="nav.locations">Locations</a>
+      </nav>
+      <div class="nav__actions">
+        <!-- language switch: /ar is this same page in Arabic (js/i18n.js flips it back to English there) -->
+        <a href="../../services/hair-styling.html" class="nav__lang" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+        <!-- opens the branch chooser below (WhatsApp) once the branches have phone numbers, or
+             goes to the booking link once the admin has one (js/cms.js). Until then, and
+             without JavaScript, it goes to the Contact page. -->
+        <a href="../contact.html" class="btn btn--small" data-magnetic data-book>
+          <span class="btn__label" data-i18n="nav.join">Book Now</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <nav class="mmenu__links" aria-label="Mobile" data-i18n-aria="a11y.navMobile">
+      <a href="../index.html#services" class="mmenu__link" data-i18n="nav.services">Services</a>
+      <a href="../index.html#menu" class="mmenu__link" data-i18n="nav.menu">Menu</a>
+      <a href="../index.html#team" class="mmenu__link" data-i18n="nav.team">Team</a>
+      <a href="../index.html#lookbook" class="mmenu__link" data-i18n="nav.lookbook">Lookbook</a>
+      <a href="../index.html#locations" class="mmenu__link" data-i18n="nav.locations">Locations</a>
+      <a href="../../services/hair-styling.html" class="mmenu__link mmenu__link--ar" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+    </nav>
+    <div class="mmenu__foot">
+      <p data-i18n="mmenu.foot">Riyadh · Khobar</p>
+    </div>
+  </div>
+
+  <!-- ══════════ BOOK ON WHATSAPP ══════════ -->
+  <!-- Opened by every [data-book] button (js/main.js). Each row is a WhatsApp chat
+       with one branch; the link is built from that branch's phone number, the one
+       staff type in under Locations. A branch without a number is left out, and
+       while no branch has one the buttons go to the Contact page instead. Once the
+       admin has a booking link, the buttons go there and this is never shown. -->
+  <dialog class="book" id="bookDialog" aria-labelledby="bookTitle">
+    <div class="book__panel">
+      <button class="book__close" type="button" aria-label="Close" data-i18n-aria="bk.close" data-book-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="book__eyebrow" data-i18n="bk.eyebrow">Book on WhatsApp</p>
+      <h2 class="book__title" id="bookTitle" data-i18n="bk.title">Choose your branch</h2>
+      <p class="book__sub" data-i18n="bk.sub">Pick a branch and we'll open a WhatsApp chat with its team.</p>
+      <ul class="book__list">
+        <li>
+          <a class="book__branch" href="https://wa.me/966537222873" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.qurtoba">Qurtoba</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t1">+966 53 722 2873</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966546831128" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.olaya">Olaya</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t2">+966 54 683 1128</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966552661480" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.khobar">Khobar</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t3">+966 55 266 1480</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  
+  <main id="top">
+
+    <section class="phero">
+      <div class="phero__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container phero__inner">
+        <div class="phero__content">
+          <a class="phero__back" href="../index.html#services" data-hero-fade><span class="arr arr--back" aria-hidden="true">←</span>جميع الخدمات</a>
+          <p class="section-head__eyebrow" data-hero-fade>خدماتنا · 01</p>
+          <h1 class="phero__title" data-hero-fade>تصفيف الشعر</h1>
+          <p class="phero__lead" data-hero-fade>القصّة الجميلة تبدأ بحوار. ننظر إلى شكل وجهكِ وطبيعة شعركِ والطريقة التي تحبين تصفيفه بها — ثم نقصّ ونصفّف بما يلائم حياتكِ اليومية.</p>
+          <div class="phero__cta" data-hero-fade>
+            <!-- opens the WhatsApp branch chooser when the branches have numbers (js/main.js) -->
+            <a href="../contact.html?interest=hair-styling" class="btn btn--gradient" data-magnetic data-book>
+              <span class="btn__label">احجزي هذه الخدمة</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="../index.html#menu" class="btn btn--ghost" data-magnetic>
+              <span class="btn__label">القائمة الكاملة</span>
+            </a>
+          </div>
+        </div>
+        <div class="phero__poster" data-hero-fade aria-hidden="true">
+          <div class="card__bg card__bg--1"></div>
+          <span class="phero__num">01</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec has-halo">
+      <div class="halo" aria-hidden="true"><span class="halo__orb halo__orb--a"></span><span class="halo__orb halo__orb--b"></span><span class="halo__orb halo__orb--c"></span><span class="halo__orb halo__orb--d"></span></div>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">زيارتكِ</p>
+          <h2 class="section-head__title"><span>ماذا</span> <span class="u-serif-italic u-gradient">تتوقعين.</span></h2>
+        </header>
+        <div class="pillars">
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--flame" aria-hidden="true"></div>
+            <span class="pillar__index">01</span>
+            <h3 class="pillar__title">الاستشارة أولاً</h3>
+            <p class="pillar__text">يبدأ كل موعد بحديث عن شعركِ وروتينكِ والإطلالة التي في بالكِ.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--crimson" aria-hidden="true"></div>
+            <span class="pillar__index">02</span>
+            <h3 class="pillar__title">قصّة تليق بكِ</h3>
+            <p class="pillar__text">قصّ دقيق ينسجم مع طبيعة شعركِ، لتحافظ تسريحتكِ على شكلها بين الزيارات.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--amber" aria-hidden="true"></div>
+            <span class="pillar__index">03</span>
+            <h3 class="pillar__title">لمسة نهائية تدوم</h3>
+            <p class="pillar__text">سشوار أو تصفيف نهائي، مع نصائح بسيطة لتكرار الإطلالة في المنزل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container pabout" data-reveal>
+        <div class="pabout__text">
+          <p class="section-head__eyebrow">عن الخدمة</p>
+          <p class="pabout__body">من تشذيب سريع وسشوار إلى تغيير كامل في القصّة أو تسريحة مرفوعة لسهرة خاصة، تمنح مصففاتنا كل إطلالة وقتها لتخرج كما يجب. أخبرينا عن المناسبة وسنقترح القصّة واللمسة النهائية الأنسب لكِ.</p>
+        </div>
+        <ul class="chips"><li>قصّ وسشوار</li><li>تغيير القصّة</li><li>سشوار</li><li>تسريحات مرفوعة</li><li>تصفيف المناسبات</li><li>تشذيب الغرّة</li></ul>
+      </div>
+    </section>
+
+    <section class="psec has-halo">
+      <div class="halo" aria-hidden="true"><span class="halo__orb halo__orb--a"></span><span class="halo__orb halo__orb--b"></span><span class="halo__orb halo__orb--c"></span><span class="halo__orb halo__orb--d"></span></div>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">قائمة الخدمات</p>
+          <h2 class="section-head__title"><span>ضمن</span> <span class="u-serif-italic u-gradient">القائمة.</span></h2>
+        </header>
+        <div class="smenu__list">
+          <article class="treat" style="--i: 0">
+            <span class="treat__num" aria-hidden="true">01</span>
+            <div class="treat__body">
+              <h3 class="treat__name">قصّ وسشوار</h3>
+              <p class="treat__note">استشارة وغسل وقصّ وتصفيف</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">60 دقيقة</span></div>
+          </article>
+          <article class="treat" style="--i: 1">
+            <span class="treat__num" aria-hidden="true">02</span>
+            <div class="treat__body">
+              <h3 class="treat__name">سشوار</h3>
+              <p class="treat__note">غسل وتصفيف ناعم أو مموّج</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">45 دقيقة</span></div>
+          </article>
+          <article class="treat" style="--i: 2">
+            <span class="treat__num" aria-hidden="true">03</span>
+            <div class="treat__body">
+              <h3 class="treat__name">تصفيف الشعر</h3>
+              <p class="treat__note">تموّجات أو كيرلي أو أملس</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">45 دقيقة</span></div>
+          </article>
+          <article class="treat" style="--i: 3">
+            <span class="treat__num" aria-hidden="true">04</span>
+            <div class="treat__body">
+              <h3 class="treat__name">تسريحة مرفوعة للمناسبات</h3>
+              <p class="treat__note">تثبيت يدوم طوال السهرة</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">75 دقيقة</span></div>
+          </article>
+          <article class="treat" style="--i: 4">
+            <span class="treat__num" aria-hidden="true">05</span>
+            <div class="treat__body">
+              <h3 class="treat__name">تشذيب الغرّة</h3>
+              <p class="treat__note">ترتيب سريع بين القصّات</p>
+            </div>
+            <div class="treat__side"><span class="treat__len">15 دقيقة</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pcta">
+      <div class="pcta__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container pcta__inner" data-reveal>
+        <h2 class="pcta__title"><span>مستعدة</span> <span class="u-serif-italic u-gradient">لموعدكِ؟</span></h2>
+        <p class="pcta__sub">أرسلي لنا رسالة — سنساعدكِ في اختيار الخدمة المناسبة والوقت الأنسب لكِ.</p>
+        <div class="pcta__actions">
+          <a href="../contact.html?interest=hair-styling" class="btn btn--gradient btn--large" data-magnetic>
+            <span class="btn__label">استفسري الآن</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="tel:+966537222873" class="btn btn--ghost">
+            <span class="btn__label">اتصلي بفرع قرطبة</span>
+          </a>
+          <a href="tel:+966546831128" class="btn btn--ghost">
+            <span class="btn__label">اتصلي بفرع العليا</span>
+          </a>
+          <a href="tel:+966552661480" class="btn btn--ghost">
+            <span class="btn__label">اتصلي بفرع الخبر</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">واصلي الاستكشاف</p>
+          <h2 class="section-head__title"><span>خدمات</span> <span class="u-serif-italic u-gradient">أخرى.</span></h2>
+        </header>
+        <div class="bento bento--row">
+          <a href="hair-colour.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--2" aria-hidden="true"></div>
+            <span class="card__num">02</span>
+            <div class="card__body">
+              <h3 class="card__title">صبغات الشعر</h3>
+              <p class="card__text">بالاياج وهايلايت وصبغة كاملة — درجات مشرقة تُمزج خصيصاً لكِ.</p>
+              <span class="card__cta"><span>اكتشفي</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="hair-care.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--3" aria-hidden="true"></div>
+            <span class="card__num">03</span>
+            <div class="card__body">
+              <h3 class="card__title">العناية بالشعر</h3>
+              <p class="card__text">كيراتين وبروتين وجلسات ترميم عميق تُعيد لشعركِ النعومة واللمعان.</p>
+              <span class="card__cta"><span>اكتشفي</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="nails.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--4" aria-hidden="true"></div>
+            <span class="card__num">04</span>
+            <div class="card__body">
+              <h3 class="card__title">الأظافر</h3>
+              <p class="card__text">مانيكير وباديكير وجل وفنون الأظافر، بإتقان حتى آخر تفصيل.</p>
+              <span class="card__cta"><span>اكتشفي</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__watermark" aria-hidden="true">Vog</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logochip">
+          <img src="../../assets/logo.svg" alt="VOG Coiffure &amp; Spectrum" data-i18n-alt="a11y.logo">
+        </span>
+        <p class="footer__mission" data-cms="ft.mission">
+          A beauty salon for women in Riyadh and Khobar, devoted to hair, nails and makeup.
+        </p>
+        <!-- shown once the admin has an Instagram handle and link (Content → Footer & social) -->
+        <a class="footer__ig" href="../contact.html" target="_blank" rel="noopener" data-magnetic data-cms-href="ft.igUrl" data-cms-show="ft.igUrl" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr" data-cms="ft.igHandle"></span>
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Footer — Explore" data-i18n-aria="a11y.footExplore">
+        <h4 data-i18n="ft.explore">Explore</h4>
+        <a href="../index.html#services" data-i18n="nav.services">Services</a>
+        <a href="../index.html#menu" data-i18n="nav.menu">Menu</a>
+        <a href="../index.html#team" data-i18n="nav.team">Team</a>
+        <a href="../index.html#lookbook" data-i18n="nav.lookbook">Lookbook</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer — Visit" data-i18n-aria="a11y.footVisit">
+        <h4 data-i18n="ft.visit">Visit</h4>
+        <a href="../index.html#locations" data-i18n="lo.qurtoba">Qurtoba</a>
+        <a href="../index.html#locations" data-i18n="lo.olaya">Olaya</a>
+        <a href="../index.html#locations" data-i18n="lo.khobar">Khobar</a>
+        <a href="../contact.html" data-i18n="ft.contact">Contact</a>
+      </nav>
+      <div class="footer__col">
+        <h4 data-i18n="ft.hours">Hours</h4>
+        <p data-cms="fh.1">Sun – Thu · 9 AM – 9 PM</p>
+        <p data-cms="fh.2">Sat · 9 AM – 2 PM</p>
+        <p class="footer__muted" data-cms="fh.3">Fri · Closed</p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p data-i18n="ft.copy">© 2026 VOG Beauty Salon. All rights reserved.</p>
+      <p class="footer__muted" data-i18n="ft.place">Riyadh &amp; Khobar, Saudi Arabia</p>
+    </div>
+  </footer>
+  
+
+  <script>window.__I18N__ = {"meta.title":"فوغ — صالون تجميل نسائي · الرياض والخبر","meta.description":"فوغ صالون تجميل نسائي في الرياض والخبر — تصفيف الشعر والصبغات والعناية بالشعر والأظافر والمكياج وتجهيز العرائس، في أجواء هادئة وأنيقة.","a11y.home":"فوغ — الصفحة الرئيسية","a11y.logo":"شعار VOG Coiffure وسبكتروم","a11y.vog":"فوغ","a11y.navPrimary":"التنقل الرئيسي","a11y.navMobile":"قائمة الجوال","a11y.menu":"فتح القائمة","a11y.footExplore":"التذييل — استكشفي","a11y.footVisit":"التذييل — زورينا","nav.services":"الخدمات","nav.menu":"القائمة","nav.team":"الفريق","nav.lookbook":"الإطلالات","nav.locations":"الفروع","nav.join":"احجزي الآن","nav.switch":"English","mmenu.foot":"الرياض · الخبر","bk.eyebrow":"الحجز عبر واتساب","bk.title":"اختاري فرعكِ","bk.sub":"اختاري الفرع وسنفتح لكِ محادثة واتساب مع فريقه.","bk.chat":"محادثة","bk.close":"إغلاق","bk.msg":"مرحباً فوغ، أودّ حجز موعد في فرع {branch}.","hero.scroll":"مرّري","hero.sub.em":"شعر|أظافر|مكياج","mq.hair":"الشعر","mq.colour":"الصبغات","mq.nails":"الأظافر","mq.makeup":"المكياج","mq.lashes":"الرموش","mq.bridal":"العرائس","ab.eyebrow":"لمسة فوغ","ab.title.a":"ثلاثة فنون،","ab.title.b":"صالون واحد،","ab.title.c":"وكلّها لأجلكِ.","ab.link1":"خدمات الشعر","ab.link2":"خدمات الأظافر","ab.link3":"خدمات المكياج","sv.eyebrow":"خدماتنا","sv.title.a":"مصمّمة","sv.title.b":"لكل مناسبة.","sv.discover":"اكتشفي","tk.balayage":"بالاياج","tk.keratin":"كيراتين","tk.blowdry":"سشوار","tk.gel":"مانيكير جل","tk.nailart":"فنون الأظافر","tk.lashlift":"رفع الرموش","tk.brows":"رسم الحواجب","tk.bridal":"مكياج العروس","tk.hairspa":"سبا الشعر","tk.highlights":"هايلايت","mn.eyebrow":"قائمة الخدمات","mn.title.a":"اختاري","mn.title.b":"خدمتكِ.","mn.cat":"الخدمة","mn.one":"خدمة واحدة","mn.two":"خدمتان","mn.many":"{n} خدمات","mn.lots":"{n} خدمة","mn.min":"{n} دقيقة","mn.price":"{n} ر.س","mn.from":"من {price}","mn.none":"لا توجد خدمات هنا بعد.","mn.soon":"ستُنشر قائمة خدماتنا هنا قريباً.","tm.eyebrow":"فريقنا","tm.title.a":"تعرّفي على","tm.title.b":"خبيراتنا.","lk.eyebrow":"معرض الإطلالات","lk.title.a":"إطلالات","lk.title.b":"نحبّها.","rv.eyebrow":"كلمات لطيفة","rv.title.a":"من","rv.title.b":"عميلاتنا.","rv.prev":"التقييم السابق","rv.next":"التقييم التالي","lo.eyebrow":"زورينا","lo.title.a":"فوغ في","lo.title.b":"الرياض والخبر.","lo.brand":"فوغ","lo.qurtoba":"قرطبة","lo.olaya":"العليا","lo.khobar":"الخبر","lo.directions":"الاتجاهات","ft.explore":"استكشفي","ft.visit":"زورينا","ft.contact":"اتصلي بنا","ft.hours":"ساعات العمل","ft.copy":"© 2026 صالون فوغ للتجميل. جميع الحقوق محفوظة.","ft.place":"الرياض والخبر، المملكة العربية السعودية","site.name":"صالون فوغ","pg.back":"جميع الخدمات","pg.expect.eyebrow":"زيارتكِ","pg.expect.a":"ماذا","pg.expect.b":"تتوقعين.","pg.about.eyebrow":"عن الخدمة","pg.book":"احجزي هذه الخدمة","pg.menu":"القائمة الكاملة","pg.enquire":"استفسري الآن","pg.onmenu.a":"ضمن","pg.onmenu.b":"القائمة.","pg.cta.a":"مستعدة","pg.cta.b":"لموعدكِ؟","pg.cta.sub":"أرسلي لنا رسالة — سنساعدكِ في اختيار الخدمة المناسبة والوقت الأنسب لكِ.","pg.cta.call":"اتصلي بفرع {branch}","pg.more.eyebrow":"واصلي الاستكشاف","pg.more.a":"خدمات","pg.more.b":"أخرى.","ct.eyebrow":"تواصلي معنا","ct.title.a":"يسعدنا","ct.title.b":"تواصلكِ.","ct.form.title":"أرسلي لنا رسالة","ct.f.name":"الاسم","ct.f.phone":"رقم الجوال","ct.f.email":"البريد الإلكتروني (اختياري)","ct.f.branch":"الفرع المفضّل","ct.f.branchAny":"لا تفضيل","ct.f.interest":"مهتمة بـ","ct.f.general":"استفسار عام","ct.f.booking":"حجز موعد","ct.f.message":"رسالتكِ","ct.f.send":"إرسال الرسالة","ct.f.sending":"جارٍ الإرسال…","ct.f.ok":"شكراً لكِ — تم إرسال رسالتكِ. سيتواصل معكِ فريقنا قريباً.","ct.f.err":"عذراً، تعذّر إرسال الرسالة. يُرجى المحاولة بعد قليل.","ct.f.busy":"وصلنا عدد كبير من الرسائل. يُرجى المحاولة لاحقاً.","ct.f.invalid":"يُرجى مراجعة الحقول المظلّلة.","ct.f.privacy":"نستخدم بياناتكِ للرد على استفساركِ فقط.","ct.visit.eyebrow":"زورينا","ct.hours.eyebrow":"ساعات العمل","ct.follow":"تابعينا على إنستغرام"}; window.__ALT__ = "/services/hair-styling"; window.__CMS__ = {"hero.eyebrow":"صالون تجميل","hero.cities":"الرياض، الخبر","hero.title1":"جمالكِ،","hero.title2":"بأبهى صورة.","hero.sub":"صالون نسائي في الرياض والخبر — شعر وأظافر ومكياج على يد فريق يُصغي إليكِ أولاً ويمنحكِ كل الوقت.","hero.cta1":"اكتشفي خدماتنا","hero.cta2":"قائمة الخدمات","hero.img":"","hero.cap":"مقعدكِ بانتظاركِ","ab.sub":"نؤمن بأن الجمال لا يُستعجَل. استرخي، أخبرينا بما في بالكِ، وغادري وأنتِ في أجمل حالاتكِ.","ab.p1Title":"الشعر","ab.p1Text":"قصّ وصبغ وعناية لكل أنواع الشعر — من سشوار يومي إلى تغيير كامل في الإطلالة.","ab.p2Title":"الأظافر","ab.p2Text":"مانيكير وباديكير وفنون الأظافر، بدقّة متناهية في أجواء هادئة ونظيفة.","ab.p3Title":"المكياج","ab.p3Text":"ناعم وطبيعي أو بكامل التألق — مكياج ورموش وحواجب للنهار والسهرة ويوم الزفاف.","sv.t1":"تصفيف الشعر","sv.x1":"قصّات وسشوار وتسريحات للمناسبات، تُصمَّم حول ملامحكِ وشعركِ ويومكِ.","sv.t2":"صبغات الشعر","sv.x2":"بالاياج وهايلايت وصبغة كاملة — درجات مشرقة تُمزج خصيصاً لكِ.","sv.t3":"العناية بالشعر","sv.x3":"كيراتين وبروتين وجلسات ترميم عميق تُعيد لشعركِ النعومة واللمعان.","sv.t4":"الأظافر","sv.x4":"مانيكير وباديكير وجل وفنون الأظافر، بإتقان حتى آخر تفصيل.","sv.t5":"المكياج والرموش","sv.x5":"من إطلالة نهارية ناعمة إلى تألق السهرة الكامل، مع رموش وحواجب تكمّل الإطلالة.","sv.t6":"العرائس","sv.x6":"شعر ومكياج للعروس ومرافقاتها، نخطّط له معكِ من التجربة حتى يوم الزفاف.","bk.url":"","mn.sub":"اختاري الخدمة لتطّلعي على ما نقدّمه. لستِ متأكدة مما يناسبكِ؟ أرسلي لنا رسالة وسنرشدكِ.","mn.cta":"احجزي موعدكِ","tm.sub":"متخصصات في كل فنّ، يعملن معاً كفريق واحد من أجلكِ.","tm.n1":"مصففة شعر أولى","tm.r1":"القصّ والتصفيف","tm.i1":"","tm.n2":"خبيرة صبغات","tm.r2":"بالاياج وهايلايت","tm.i2":"","tm.n3":"خبيرة العناية بالشعر","tm.r3":"كيراتين وعلاجات","tm.i3":"","tm.n4":"فنانة أظافر","tm.r4":"مانيكير وفنون الأظافر","tm.i4":"","tm.n5":"خبيرة مكياج","tm.r5":"السهرات والعرائس","tm.i5":"","tm.n6":"خبيرة رموش وحواجب","tm.r6":"رموش وحواجب وخيط","tm.i6":"","lk.sub":"مختارات من إطلالات الصالون. مرّري أو اضغطي على الإطلالة لتقريبها.","lk.c1":"تموّجات ناعمة","lk.i1":"","lk.c2":"أظافر فرنسية","lk.i2":"","lk.c3":"بالاياج","lk.i3":"","lk.c4":"تسريحة عروس","lk.i4":"","lk.c5":"مكياج سهرة","lk.i5":"","lk.c6":"فنون الأظافر","lk.i6":"","lk.c7":"بوب أملس","lk.i7":"","rv.q1":"","rv.n1":"","rv.q2":"","rv.n2":"","rv.q3":"","rv.n3":"","rv.q4":"","rv.n4":"","rv.q5":"","rv.n5":"","lo.a1":"طريق سعيد بن زيد، الرياض 13244","lo.t1":"+966 53 722 2873","lo.a2":"خلف مكتبة جرير، شارع العليا، الرياض","lo.t2":"+966 54 683 1128","lo.a3":"7484 شارع الإمام أحمد بن حنبل، قرطبة، الخبر 34235","lo.t3":"+966 55 266 1480","hr.d1":"الأحد — الخميس","hr.t1":"9:00 ص — 9:00 م","hr.d2":"السبت","hr.t2":"9:00 ص — 2:00 م","hr.d3":"الجمعة","hr.t3":"مغلق","fh.1":"الأحد – الخميس · 9 ص – 9 م","fh.2":"السبت · 9 ص – 2 م","fh.3":"الجمعة · مغلق","ft.mission":"صالون تجميل نسائي في الرياض والخبر، متخصص في الشعر والأظافر والمكياج.","ft.igHandle":"","ft.igUrl":"","sp1.lead":"القصّة الجميلة تبدأ بحوار. ننظر إلى شكل وجهكِ وطبيعة شعركِ والطريقة التي تحبين تصفيفه بها — ثم نقصّ ونصفّف بما يلائم حياتكِ اليومية.","sp1.h1t":"الاستشارة أولاً","sp1.h1x":"يبدأ كل موعد بحديث عن شعركِ وروتينكِ والإطلالة التي في بالكِ.","sp1.h2t":"قصّة تليق بكِ","sp1.h2x":"قصّ دقيق ينسجم مع طبيعة شعركِ، لتحافظ تسريحتكِ على شكلها بين الزيارات.","sp1.h3t":"لمسة نهائية تدوم","sp1.h3x":"سشوار أو تصفيف نهائي، مع نصائح بسيطة لتكرار الإطلالة في المنزل.","sp1.about":"من تشذيب سريع وسشوار إلى تغيير كامل في القصّة أو تسريحة مرفوعة لسهرة خاصة، تمنح مصففاتنا كل إطلالة وقتها لتخرج كما يجب. أخبرينا عن المناسبة وسنقترح القصّة واللمسة النهائية الأنسب لكِ.","sp1.tags":"قصّ وسشوار، تغيير القصّة، سشوار، تسريحات مرفوعة، تصفيف المناسبات، تشذيب الغرّة","sp2.lead":"لون يبدو كأنه لونكِ منذ البداية. من خصلات ناعمة بلمسة شمس إلى تغيير كامل في الدرجة، يُمزج كل لون خصيصاً لكِ ويوضع بعناية.","sp2.h1t":"استشارة اللون","sp2.h1x":"ننظر إلى لون بشرتكِ ولونكِ الطبيعي ومقدار العناية التي تفضّلينها قبل أن نمزج أي لون.","sp2.h2t":"لون يوضع باليد","sp2.h2x":"بالاياج وهايلايت ولولايت توضع يدوياً لتمنح شعركِ عمقاً وحركة ونمواً طبيعياً.","sp2.h3t":"لمعان وصحة","sp2.h3x":"التونر والغلوس وعلاجات تقوية الروابط تحافظ على لمعان الشعر المصبوغ وقوّته.","sp2.about":"سواء أردتِ تغطية الشيب أو إضاءة لونكِ الطبيعي أو تجربة شيء جديد، تخطّط خبيرات الصبغة لونكِ بما يحافظ على صحة شعركِ. ننصح باستشارة قصيرة قبل موعد الصبغة الأول.","sp2.tags":"بالاياج، هايلايت، صبغة كاملة، صبغ الجذور، تونر وغلوس، تصحيح اللون","sp3.lead":"الشعر الصحي أساس كل تسريحة. علاجاتنا تُعيد النعومة والقوة واللمعان — سواء كان شعركِ جافاً أو مصبوغاً أو يحتاج فقط إلى استراحة.","sp3.h1t":"فحص أولاً","sp3.h1x":"نفحص شعركِ وفروة رأسكِ أولاً، ثم نختار العلاج الذي يلبّي حاجتهما فعلاً.","sp3.h2t":"ترميم عميق","sp3.h2x":"جلسات كيراتين وبروتين وترطيب تهذّب التجعّد وتعيد بناء الشعر من الداخل.","sp3.h3t":"من الجذور إلى الأطراف","sp3.h3x":"عناية بفروة الرأس وأقنعة مغذّية، تُختتم بغسل مريح وسشوار.","sp3.about":"الحرارة والصبغات والمناخ تترك أثرها على الشعر. سلسلة من العلاجات — أو جلسة ترطيب عميق واحدة قبل مناسبة — تُعيد إليه النعومة وسهولة التصفيف. وستقترح عليكِ خبيرتكِ روتيناً بسيطاً للحفاظ على النتيجة في المنزل.","sp3.tags":"كيراتين، علاج البروتين، ترطيب عميق، العناية بفروة الرأس، سبا الشعر، ترميم الروابط","sp4.lead":"يدان وقدمان بأجمل مظهر، بإتقان حتى آخر تفصيل. استرخي في أجواء هادئة ونظيفة بينما تتولّى خبيراتنا التشكيل والعناية والطلاء.","sp4.h1t":"تحضير بعناية","sp4.h1x":"تشكيل الأظافر والعناية بالجلد المحيط ونقع لطيف، بأدوات معقّمة لكل عميلة.","sp4.h2t":"لون يدوم","sp4.h2x":"طلاء كلاسيكي أو جل أو تركيب، بتشكيلة واسعة من الدرجات من الهادئة إلى الجريئة.","sp4.h3t":"اللمسة الأخيرة","sp4.h3x":"فنون الأظافر والفرنش، وتدليك مغذٍّ لليدين أو القدمين في الختام.","sp4.about":"من تشكيل وطلاء سريع إلى جلسة سبا كاملة لليدين والقدمين، العناية بالأظافر في فوغ هادئة ودقيقة. أحضري صورة للتصميم الذي يعجبكِ، أو دعي خبيراتنا يقترحن ما يناسب الموسم وأسلوبكِ.","sp4.tags":"مانيكير، باديكير، طلاء جل، تركيب أظافر، فنون الأظافر، باديكير سبا","sp5.lead":"مكياج يشبهكِ في أجمل أيامكِ. ناعم وطبيعي أو بكامل التألق — يُصمَّم حول ملامحكِ وإطلالتكِ والمناسبة.","sp5.h1t":"مصمَّم لكِ","sp5.h1x":"نتحدث عن المناسبة وفستانكِ والإطلالة التي تحبينها قبل أن نمسك الفرشاة.","sp5.h2t":"البشرة أولاً","sp5.h2x":"تحضير دقيق للبشرة، ليثبت مكياجكِ بجمال ويدوم طوال السهرة.","sp5.h3t":"عيون تكمّل الإطلالة","sp5.h3x":"رموش وحواجب تُرسم وتُنسَّق لتكتمل بها الإطلالة.","sp5.about":"سواء كانت خطوبة أو تخرّجاً أو زفافاً تحضرينه أو مجرد سهرة، تبتكر خبيرات المكياج إطلالة تظهر بجمال في الصور وتشعرين معها بالراحة. ويمكن إضافة خدمات الرموش والحواجب إلى أي موعد.","sp5.tags":"مكياج نهاري، مكياج سهرة، تركيب رموش، رفع الرموش، رسم الحواجب، صبغ الحواجب","sp6.lead":"إطلالة زفافكِ، نخطّط لها معكِ من التجربة الأولى حتى اللمسة الأخيرة. شعر ومكياج للعروس — ولمن يحتفلن إلى جانبها.","sp6.h1t":"تجربة أولاً","sp6.h1x":"نصمّم شعركِ ومكياجكِ ونجرّبهما قبل اليوم الموعود، فلا مفاجآت.","sp6.h2t":"صباح هادئ","sp6.h2x":"جدول زمني يُرتَّب حول يومكِ، مع فريق يحافظ على هدوء كل شيء.","sp6.h3t":"مرافقاتكِ أيضاً","sp6.h3x":"تصفيف ومكياج للأمهات والأخوات والصديقات، ليكون الجميع جاهزاً معاً.","sp6.about":"حجوزات العرائس تتم بعد استشارة. أخبرينا بتاريخ زفافكِ وفستانكِ والإطلالة التي في بالكِ، وسنجهّز باقة لكِ ولمرافقاتكِ — تشمل التجربة ويوم الزفاف، والعناية بالأظافر والبشرة في الأسابيع السابقة.","sp6.tags":"تسريحة العروس، مكياج العروس، جلسة تجربة، ليلة الحناء، مرافقات العروس، عناية ما قبل الزفاف","ct.lead":"لديكِ سؤال عن خدمة، أو ترغبين في الحجز؟ أرسلي لنا رسالة واذكري الفرع والخدمة التي تفكرين بها، وسيتواصل معكِ فريقنا."};</script>
+  <script src="../../js/cms.js"></script>
+  <script src="../../js/i18n.js"></script>
+  <script src="../../js/menu.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../../js/main.js"></script>
+  
+<script>
+/* review copy: point links set by the page's scripts at this folder's files */
+(function linkFixer(cfg) {
+  function fix(v) {
+    if (!v || v.charAt(0) !== "/" || v.charAt(1) === "/") return v;
+    var m = /^([^?#]*)([^#]*)(.*)$/.exec(v);
+    var p = m[1].replace(/\/+$/, "") || "/";
+    var tail = m[2] + m[3];
+    var r = cfg.redirects[p];
+    if (r) { p = r.path; tail = m[2] + (m[3] || r.hash); }
+    if (cfg.pages[p]) return cfg.root + cfg.pages[p] + tail;
+    if (/^\/(css|js|assets|uploads)\//.test(p)) return cfg.root + p.slice(1) + tail;
+    return v;
+  }
+  function attr(el, name) {
+    var v = el.getAttribute(name);
+    var f = fix(v);
+    if (f !== v) el.setAttribute(name, f);
+  }
+  function sweep(root) {
+    root.querySelectorAll("[href], [src]").forEach(function (el) {
+      if (el.hasAttribute("href")) attr(el, "href");
+      if (el.hasAttribute("src")) attr(el, "src");
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      if (el.getAttribute("href") !== cfg.alt) el.setAttribute("href", cfg.alt);
+    });
+  }
+  sweep(document);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === "attributes") { attr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute("href")) attr(n, "href");
+        if (n.hasAttribute("src")) attr(n, "src");
+        sweep(n);
+      });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["href", "src"] });
+})({"root":"../../","alt":"../../services/hair-styling.html","pages":{"/":"index.html","/ar":"ar/index.html","/contact":"contact.html","/services/hair-styling":"services/hair-styling.html","/services/nails":"services/nails.html","/services/makeup":"services/makeup.html","/services/hair-colour":"services/hair-colour.html","/services/hair-care":"services/hair-care.html","/services/bridal":"services/bridal.html","/ar/contact":"ar/contact.html","/ar/services/hair-styling":"ar/services/hair-styling.html","/ar/services/nails":"ar/services/nails.html","/ar/services/makeup":"ar/services/makeup.html","/ar/services/hair-colour":"ar/services/hair-colour.html","/ar/services/hair-care":"ar/services/hair-care.html","/ar/services/bridal":"ar/services/bridal.html"},"redirects":{}});
+</script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فوغ — صالون تجميل نسائي · الرياض والخبر</title>
+  <meta name="description" content="فوغ صالون تجميل نسائي في الرياض والخبر — تصفيف الشعر والصبغات والعناية بالشعر والأظافر والمكياج وتجهيز العرائس، في أجواء هادئة وأنيقة.">
+
+  <!-- The @head / @nav / @footer / @scripts blocks are reused by the inner pages (pages.js) -->
+  <!--@head-->
+  <!-- phones: the browser bar takes the page's cream; the page always shows as
+       designed (some phones and apps would otherwise darken it on their own); and
+       phone numbers are linked where the page links them, not guessed at -->
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-vog.svg">
+  <!--/@head-->
+  <!-- without JavaScript nothing would ever lift the loader -->
+  <noscript><style>#preloader { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <!-- The logo is an ordinary image, so any logo file can stand here. js/main.js
+       wipes it in from its baseline, draws the line beneath it, then lifts the
+       whole stage away. -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__mark">
+        <img class="preloader__logo" src="../assets/logo-vog.svg" alt="">
+      </div>
+      <span class="preloader__line"></span>
+    </div>
+    <div class="preloader__curtain"></div>
+  </div>
+
+  <!--@nav-->
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="VOG home" data-i18n-aria="a11y.home">
+        <img class="nav__logo-img" src="../assets/logo-vog.svg" alt="VOG" data-i18n-alt="a11y.vog">
+      </a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-aria="a11y.navPrimary">
+        <a href="#services" class="nav__link" data-nav data-i18n="nav.services">Services</a>
+        <a href="#menu" class="nav__link" data-nav data-i18n="nav.menu">Menu</a>
+        <a href="#team" class="nav__link" data-nav data-i18n="nav.team">Team</a>
+        <a href="#lookbook" class="nav__link" data-nav data-i18n="nav.lookbook">Lookbook</a>
+        <a href="#locations" class="nav__link" data-nav data-i18n="nav.locations">Locations</a>
+      </nav>
+      <div class="nav__actions">
+        <!-- language switch: /ar is this same page in Arabic (js/i18n.js flips it back to English there) -->
+        <a href="index.html" class="nav__lang" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+        <!-- opens the branch chooser below (WhatsApp) once the branches have phone numbers, or
+             goes to the booking link once the admin has one (js/cms.js). Until then, and
+             without JavaScript, it goes to the Contact page. -->
+        <a href="contact.html" class="btn btn--small" data-magnetic data-book>
+          <span class="btn__label" data-i18n="nav.join">Book Now</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <nav class="mmenu__links" aria-label="Mobile" data-i18n-aria="a11y.navMobile">
+      <a href="#services" class="mmenu__link" data-i18n="nav.services">Services</a>
+      <a href="#menu" class="mmenu__link" data-i18n="nav.menu">Menu</a>
+      <a href="#team" class="mmenu__link" data-i18n="nav.team">Team</a>
+      <a href="#lookbook" class="mmenu__link" data-i18n="nav.lookbook">Lookbook</a>
+      <a href="#locations" class="mmenu__link" data-i18n="nav.locations">Locations</a>
+      <a href="index.html" class="mmenu__link mmenu__link--ar" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+    </nav>
+    <div class="mmenu__foot">
+      <p data-i18n="mmenu.foot">Riyadh · Khobar</p>
+    </div>
+  </div>
+
+  <!-- ══════════ BOOK ON WHATSAPP ══════════ -->
+  <!-- Opened by every [data-book] button (js/main.js). Each row is a WhatsApp chat
+       with one branch; the link is built from that branch's phone number, the one
+       staff type in under Locations. A branch without a number is left out, and
+       while no branch has one the buttons go to the Contact page instead. Once the
+       admin has a booking link, the buttons go there and this is never shown. -->
+  <dialog class="book" id="bookDialog" aria-labelledby="bookTitle">
+    <div class="book__panel">
+      <button class="book__close" type="button" aria-label="Close" data-i18n-aria="bk.close" data-book-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="book__eyebrow" data-i18n="bk.eyebrow">Book on WhatsApp</p>
+      <h2 class="book__title" id="bookTitle" data-i18n="bk.title">Choose your branch</h2>
+      <p class="book__sub" data-i18n="bk.sub">Pick a branch and we'll open a WhatsApp chat with its team.</p>
+      <ul class="book__list">
+        <li>
+          <a class="book__branch" href="https://wa.me/966537222873" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.qurtoba">Qurtoba</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t1">+966 53 722 2873</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966546831128" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.olaya">Olaya</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t2">+966 54 683 1128</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966552661480" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.khobar">Khobar</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t3">+966 55 266 1480</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  <!--/@nav-->
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__aurora" aria-hidden="true">
+        <div class="aurora aurora--1"></div>
+        <div class="aurora aurora--2"></div>
+        <div class="aurora aurora--3"></div>
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__dots" aria-hidden="true">
+        <span class="hero-dot hero-dot--1" data-depth="18"></span>
+        <span class="hero-dot hero-dot--2" data-depth="32"></span>
+        <span class="hero-dot hero-dot--3" data-depth="24"></span>
+        <span class="hero-dot hero-dot--4" data-depth="40"></span>
+        <span class="hero-dot hero-dot--5" data-depth="14"></span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-hero-fade>
+            <span class="hero__eyebrow-line"></span>
+            <!-- the city flips through the list in hero.cities (js/main.js); screen readers get the whole list once -->
+            <span><span data-cms="hero.eyebrow">Beauty Salon</span> <span aria-hidden="true">·</span> <span class="flip" data-flip data-cms-list="hero.cities"><span class="u-sr-only">Riyadh, Khobar</span><span class="flip__word is-active" aria-hidden="true">Riyadh</span><span class="flip__word" aria-hidden="true">Khobar</span></span></span>
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__line"><span data-split data-cms="hero.title1">Your beauty,</span></span>
+            <span class="hero__line hero__line--accent"><span class="u-serif-italic u-gradient" data-split data-cms="hero.title2">beautifully done.</span></span>
+          </h1>
+          <p class="hero__sub" data-hero-fade data-cms="hero.sub" data-i18n-em="hero.sub.em">
+            A salon for women in Riyadh and Khobar — <em>hair</em>, <em>nails</em> and <em>makeup</em>
+            by a team that listens first and takes its time.
+          </p>
+          <div class="hero__cta" data-hero-fade>
+            <a href="#services" class="btn btn--gradient" data-magnetic>
+              <span class="btn__label" data-cms="hero.cta1">Explore Services</span>
+              <svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#menu" class="btn btn--ghost" data-magnetic>
+              <span class="btn__label" data-cms="hero.cta2">See the Menu</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- The salon mirror: an arch that holds a photo (admin → Content → Hero) or,
+             until one is chosen, strands drawn on by js/main.js. The three tags are
+             the three crafts of the section below, and drift with the pointer. -->
+        <div class="hero__visual" data-hero-fade>
+          <div class="arch" id="heroArch" aria-hidden="true">
+            <span class="arch__ring arch__ring--a"></span>
+            <span class="arch__ring arch__ring--b"></span>
+            <figure class="arch__frame">
+              <div class="arch__art">
+                <span class="arch__sun"></span>
+                <svg class="arch__lines" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linecap="round" focusable="false">
+                  <path pathLength="1" stroke-width="1.2" d="M40 -12C6 60 100 92 58 152S18 232 70 294"/>
+                  <path pathLength="1" stroke-width="2.4" d="M68 -12C34 62 128 94 86 154S46 234 98 294"/>
+                  <path pathLength="1" stroke-width="1.4" d="M96 -12C62 64 156 96 114 156S74 236 126 294"/>
+                  <path pathLength="1" stroke-width="2.8" d="M124 -12C90 66 184 98 142 158S102 238 154 294"/>
+                  <path pathLength="1" stroke-width="1.2" d="M152 -12C118 68 212 100 170 160S130 240 182 294"/>
+                  <path pathLength="1" stroke-width="1.8" d="M180 -12C146 70 240 102 198 162S158 242 210 294"/>
+                </svg>
+              </div>
+              <img class="arch__img" data-cms-photo="hero.img" alt="" hidden>
+              <figcaption class="arch__cap" data-cms="hero.cap">Your chair is waiting</figcaption>
+            </figure>
+            <span class="arch__chip arch__chip--1" data-depth="22"><span class="arch__chip-in"><i></i><b data-cms="ab.p1Title">Hair</b></span></span>
+            <span class="arch__chip arch__chip--2" data-depth="34"><span class="arch__chip-in"><i></i><b data-cms="ab.p2Title">Nails</b></span></span>
+            <span class="arch__chip arch__chip--3" data-depth="16"><span class="arch__chip-in"><i></i><b data-cms="ab.p3Title">Makeup</b></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" data-hero-fade aria-hidden="true">
+        <span class="hero__scroll-label" data-i18n="hero.scroll">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <div class="marquee__group">
+          <span class="marquee__item" data-i18n="mq.hair">Hair</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.colour">Colour</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.nails">Nails</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.makeup">Makeup</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.lashes">Lashes</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.bridal">Bridal</span><span class="marquee__sep">✦</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item" data-i18n="mq.hair">Hair</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.colour">Colour</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.nails">Nails</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.makeup">Makeup</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.lashes">Lashes</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.bridal">Bridal</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ABOUT — the three crafts ══════════ -->
+    <section class="about has-halo" id="about">
+      <!-- soft light behind the glass cards: frosted glass needs colour to refract -->
+      <div class="halo" aria-hidden="true">
+        <span class="halo__orb halo__orb--a"></span>
+        <span class="halo__orb halo__orb--b"></span>
+        <span class="halo__orb halo__orb--c"></span>
+        <span class="halo__orb halo__orb--d"></span>
+      </div>
+      <div class="container">
+        <!-- three glass discs, one per craft, beside the heading -->
+        <div class="trio" aria-hidden="true">
+          <span class="trio__core"></span>
+          <span class="trio__slot trio__slot--1"><span class="trio__disc"></span></span>
+          <span class="trio__slot trio__slot--2"><span class="trio__disc"></span></span>
+          <span class="trio__slot trio__slot--3"><span class="trio__disc"></span></span>
+        </div>
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="ab.eyebrow">The VOG Touch</p>
+          <h2 class="section-head__title">
+            <span data-i18n="ab.title.a">Three crafts,</span><br><span data-i18n="ab.title.b">one salon,</span> <span class="u-serif-italic u-gradient" data-i18n="ab.title.c">all about you.</span>
+          </h2>
+          <p class="section-head__sub" data-cms="ab.sub">
+            We believe beauty should feel unhurried. Sit back, tell us what you have in mind,
+            and leave feeling like the best version of yourself.
+          </p>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--flame" aria-hidden="true"></div>
+            <span class="pillar__index">01</span>
+            <!-- each icon is split into parts so js/main.js can draw and move them -->
+            <div class="pillar__icon" data-icon="hair" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <g class="ico__blade ico__blade--a">
+                  <path class="ico__draw" d="M12.6 24.2a3.1 3.1 0 1 1-6.2 0a3.1 3.1 0 0 1 6.2 0Z"/>
+                  <path class="ico__draw" d="M11.5 21.7 24.6 5.4"/>
+                </g>
+                <g class="ico__blade ico__blade--b">
+                  <path class="ico__draw" d="M25.6 24.2a3.1 3.1 0 1 1-6.2 0a3.1 3.1 0 0 1 6.2 0Z"/>
+                  <path class="ico__draw" d="M20.5 21.7 7.4 5.4"/>
+                </g>
+                <path class="ico__spark" d="M16 2.2v2.8M14.6 3.6h2.8"/>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ab.p1Title">Hair</h3>
+            <p class="pillar__text" data-cms="ab.p1Text">
+              Cuts, colour and care for every texture — from an everyday blow-dry
+              to a complete change of look.
+            </p>
+            <a class="pillar__link" href="services/hair-styling.html"><span data-i18n="ab.link1">Hair services</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--crimson" aria-hidden="true"></div>
+            <span class="pillar__index">02</span>
+            <div class="pillar__icon" data-icon="nails" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ico__draw" d="M11 17h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 21 28H11a2.5 2.5 0 0 1-2.5-2.5v-6A2.5 2.5 0 0 1 11 17Z"/>
+                <path class="ico__draw" d="M13.2 17v-2.6h5.6V17"/>
+                <path class="ico__draw ico__shine" d="M12.3 20.8v3.4"/>
+                <g class="ico__cap">
+                  <path class="ico__draw" d="M12.6 14.4V5.6A1.6 1.6 0 0 1 14.2 4h3.6a1.6 1.6 0 0 1 1.6 1.6v8.8Z"/>
+                </g>
+                <path class="ico__spark" d="M25.6 6.4v3M24.1 7.9h3"/>
+                <path class="ico__spark" d="M5.6 10.6v2.4M4.4 11.8h2.4"/>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ab.p2Title">Nails</h3>
+            <p class="pillar__text" data-cms="ab.p2Text">
+              Manicures, pedicures and nail art, finished with precision in a calm,
+              spotless space.
+            </p>
+            <a class="pillar__link" href="services/nails.html"><span data-i18n="ab.link2">Nail services</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--amber" aria-hidden="true"></div>
+            <span class="pillar__index">03</span>
+            <div class="pillar__icon" data-icon="makeup" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <g class="ico__bullet">
+                  <path class="ico__draw" d="M13.8 14.4V8.6l4.4-3.4v9.2"/>
+                </g>
+                <path class="ico__draw" d="M12.6 19v-4.6h6.8V19"/>
+                <path class="ico__draw" d="M11 28v-9h10v9Z"/>
+                <path class="ico__spark" d="M24.8 8.4v3M23.3 9.9h3"/>
+                <path class="ico__spark" d="M6.6 5.4v2.4M5.4 6.6h2.4"/>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ab.p3Title">Makeup</h3>
+            <p class="pillar__text" data-cms="ab.p3Text">
+              Soft and natural or full glamour — makeup, lashes and brows for the day,
+              the evening and the wedding.
+            </p>
+            <a class="pillar__link" href="services/makeup.html"><span data-i18n="ab.link3">Makeup services</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SERVICES ══════════
+         Six cards, each with a page of its own (pages.js). Their titles also name
+         the tabs of the service menu below. -->
+    <section class="services" id="services">
+      <div class="container">
+        <header class="section-head section-head--light" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="sv.eyebrow">Services</p>
+          <h2 class="section-head__title">
+            <span data-i18n="sv.title.a">Made for</span> <span class="u-serif-italic u-gradient" data-i18n="sv.title.b">every occasion.</span>
+          </h2>
+        </header>
+
+        <div class="bento">
+          <a href="services/hair-styling.html" class="card card--tall" data-reveal-child>
+            <div class="card__bg card__bg--1" aria-hidden="true"></div>
+            <span class="card__num">01</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t1">Hair Styling</h3>
+              <p class="card__text" data-cms="sv.x1">Cuts, blow-dries and occasion styling shaped around your face, your hair and your day.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="services/hair-colour.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--2" aria-hidden="true"></div>
+            <span class="card__num">02</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t2">Hair Colour</h3>
+              <p class="card__text" data-cms="sv.x2">Balayage, highlights and full colour — luminous shades, mixed for you.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="services/hair-care.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--3" aria-hidden="true"></div>
+            <span class="card__num">03</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t3">Hair Care</h3>
+              <p class="card__text" data-cms="sv.x3">Keratin, protein and deep-repair rituals that bring back softness and shine.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="services/nails.html" class="card card--wide" data-reveal-child>
+            <div class="card__bg card__bg--4" aria-hidden="true"></div>
+            <span class="card__num">04</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t4">Nails</h3>
+              <p class="card__text" data-cms="sv.x4">Manicures, pedicures, gel and nail art, finished to the last detail.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="services/makeup.html" class="card card--wide" data-reveal-child>
+            <div class="card__bg card__bg--5" aria-hidden="true"></div>
+            <span class="card__num">05</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t5">Makeup &amp; Lashes</h3>
+              <p class="card__text" data-cms="sv.x5">From a soft daytime look to full evening glamour, with lashes and brows to match.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="services/bridal.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--6" aria-hidden="true"></div>
+            <span class="card__num">06</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="sv.t6">Bridal</h3>
+              <p class="card__text" data-cms="sv.x6">Hair and makeup for the bride and her party, planned with you from trial to the day.</p>
+              <span class="card__cta"><span data-i18n="sv.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TREATMENTS TICKER ══════════ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" data-marquee-reverse>
+        <div class="ticker__group">
+          <span data-i18n="tk.balayage">Balayage</span><i></i><span data-i18n="tk.keratin">Keratin</span><i></i><span data-i18n="tk.blowdry">Blow-dry</span><i></i>
+          <span data-i18n="tk.gel">Gel Manicure</span><i></i><span data-i18n="tk.nailart">Nail Art</span><i></i><span data-i18n="tk.lashlift">Lash Lift</span><i></i>
+          <span data-i18n="tk.brows">Brow Shaping</span><i></i><span data-i18n="tk.bridal">Bridal Makeup</span><i></i><span data-i18n="tk.hairspa">Hair Spa</span><i></i><span data-i18n="tk.highlights">Highlights</span><i></i>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+          <span data-i18n="tk.balayage">Balayage</span><i></i><span data-i18n="tk.keratin">Keratin</span><i></i><span data-i18n="tk.blowdry">Blow-dry</span><i></i>
+          <span data-i18n="tk.gel">Gel Manicure</span><i></i><span data-i18n="tk.nailart">Nail Art</span><i></i><span data-i18n="tk.lashlift">Lash Lift</span><i></i>
+          <span data-i18n="tk.brows">Brow Shaping</span><i></i><span data-i18n="tk.bridal">Bridal Makeup</span><i></i><span data-i18n="tk.hairspa">Hair Spa</span><i></i><span data-i18n="tk.highlights">Highlights</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SERVICE MENU ══════════
+         The treatments are saved in the admin (Menu) and drawn by js/menu.js: one
+         tab per service, then that service's treatments. A price is shown only
+         where staff have typed one in. The button opens the WhatsApp branch
+         chooser, or the booking link set in the admin (Content → Service menu
+         section & booking link); until either exists it goes to the Contact page. -->
+    <section class="smenu has-halo" id="menu">
+      <div class="halo" aria-hidden="true">
+        <span class="halo__orb halo__orb--a"></span>
+        <span class="halo__orb halo__orb--b"></span>
+        <span class="halo__orb halo__orb--c"></span>
+        <span class="halo__orb halo__orb--d"></span>
+      </div>
+      <div class="container" data-menu>
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="mn.eyebrow">Service Menu</p>
+          <h2 class="section-head__title">
+            <span data-i18n="mn.title.a">Find your</span> <span class="u-serif-italic u-gradient" data-i18n="mn.title.b">treatment.</span>
+          </h2>
+          <p class="section-head__sub" data-cms="mn.sub">Choose a service to see what we offer. Not sure what to book? Send us a message and we'll guide you.</p>
+        </header>
+        <div class="smenu__tabs" role="group" aria-label="Service" data-i18n-aria="mn.cat" data-reveal></div>
+        <div class="smenu__list" aria-live="polite"></div>
+        <div class="smenu__cta" data-reveal>
+          <a href="contact.html" class="btn btn--gradient btn--large" data-magnetic data-book>
+            <span class="btn__label" data-cms="mn.cta">Book Your Appointment</span>
+            <svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TEAM ══════════
+         Portraits on the one side, names on the other; pointing at either lights
+         up its partner (js/main.js). The tiles are placeholders until photos are
+         uploaded in the admin (Content → Team). -->
+    <section class="team" id="team">
+      <div class="container">
+        <header class="section-head section-head--light" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="tm.eyebrow">The Team</p>
+          <h2 class="section-head__title">
+            <span data-i18n="tm.title.a">Meet the</span> <span class="u-serif-italic u-gradient" data-i18n="tm.title.b">artists.</span>
+          </h2>
+          <p class="section-head__sub" data-cms="tm.sub">Specialists in every craft, working as one team around you.</p>
+        </header>
+
+        <div class="team__wrap" data-team>
+          <div class="team__grid" aria-hidden="true">
+            <div class="team__col">
+              <figure class="member member--a" data-member="1"><span class="member__initial">S</span><img class="member__img" data-cms-photo="tm.i1" alt="" hidden></figure>
+              <figure class="member member--b" data-member="2"><span class="member__initial">C</span><img class="member__img" data-cms-photo="tm.i2" alt="" hidden></figure>
+            </div>
+            <div class="team__col team__col--drop">
+              <figure class="member member--c" data-member="3"><span class="member__initial">H</span><img class="member__img" data-cms-photo="tm.i3" alt="" hidden></figure>
+              <figure class="member member--d" data-member="4"><span class="member__initial">N</span><img class="member__img" data-cms-photo="tm.i4" alt="" hidden></figure>
+            </div>
+            <div class="team__col team__col--rise">
+              <figure class="member member--e" data-member="5"><span class="member__initial">M</span><img class="member__img" data-cms-photo="tm.i5" alt="" hidden></figure>
+              <figure class="member member--f" data-member="6"><span class="member__initial">L</span><img class="member__img" data-cms-photo="tm.i6" alt="" hidden></figure>
+            </div>
+          </div>
+          <ul class="team__list">
+            <li class="who" data-member="1" tabindex="0">
+              <span class="who__num" aria-hidden="true">01</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n1">Senior Stylist</span><span class="who__role" data-cms="tm.r1">Cuts &amp; Styling</span></span>
+            </li>
+            <li class="who" data-member="2" tabindex="0">
+              <span class="who__num" aria-hidden="true">02</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n2">Colour Specialist</span><span class="who__role" data-cms="tm.r2">Balayage &amp; Highlights</span></span>
+            </li>
+            <li class="who" data-member="3" tabindex="0">
+              <span class="who__num" aria-hidden="true">03</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n3">Hair Therapist</span><span class="who__role" data-cms="tm.r3">Keratin &amp; Treatments</span></span>
+            </li>
+            <li class="who" data-member="4" tabindex="0">
+              <span class="who__num" aria-hidden="true">04</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n4">Nail Artist</span><span class="who__role" data-cms="tm.r4">Manicure &amp; Nail Art</span></span>
+            </li>
+            <li class="who" data-member="5" tabindex="0">
+              <span class="who__num" aria-hidden="true">05</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n5">Makeup Artist</span><span class="who__role" data-cms="tm.r5">Evening &amp; Bridal</span></span>
+            </li>
+            <li class="who" data-member="6" tabindex="0">
+              <span class="who__num" aria-hidden="true">06</span>
+              <span class="who__text"><span class="who__name" data-cms="tm.n6">Lash &amp; Brow Artist</span><span class="who__role" data-cms="tm.r6">Lashes, Brows &amp; Threading</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LOOKBOOK ══════════
+         Seven looks fanned along an arc, the middle one in front; pointing at a
+         look (or tapping it) brings it forward. --n is each card's place from the
+         centre and --d its distance, which css/style.css turns into tilt, drop
+         and stacking order. Photos come from the admin (Content → Lookbook). -->
+    <section class="lookbook" id="lookbook">
+      <div class="container">
+        <header class="section-head section-head--center" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="lk.eyebrow">Lookbook</p>
+          <h2 class="section-head__title">
+            <span data-i18n="lk.title.a">Looks we</span> <span class="u-serif-italic u-gradient" data-i18n="lk.title.b">love.</span>
+          </h2>
+          <p class="section-head__sub" data-cms="lk.sub">A few favourites from the salon. Hover or tap a look to bring it forward.</p>
+        </header>
+      </div>
+      <div class="fan" data-fan>
+        <figure class="fan__card" style="--n: -3; --d: 3" tabindex="0">
+          <div class="fan__art fan__art--1" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i1" alt="" hidden>
+          <figcaption data-cms="lk.c1">Soft waves</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: -2; --d: 2" tabindex="0">
+          <div class="fan__art fan__art--2" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i2" alt="" hidden>
+          <figcaption data-cms="lk.c2">French nails</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: -1; --d: 1" tabindex="0">
+          <div class="fan__art fan__art--3" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i3" alt="" hidden>
+          <figcaption data-cms="lk.c3">Balayage</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: 0; --d: 0" tabindex="0">
+          <div class="fan__art fan__art--4" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i4" alt="" hidden>
+          <figcaption data-cms="lk.c4">Bridal updo</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: 1; --d: 1" tabindex="0">
+          <div class="fan__art fan__art--5" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i5" alt="" hidden>
+          <figcaption data-cms="lk.c5">Evening glam</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: 2; --d: 2" tabindex="0">
+          <div class="fan__art fan__art--6" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i6" alt="" hidden>
+          <figcaption data-cms="lk.c6">Nail art</figcaption>
+        </figure>
+        <figure class="fan__card" style="--n: 3; --d: 3" tabindex="0">
+          <div class="fan__art fan__art--7" aria-hidden="true"></div>
+          <img class="fan__img" data-cms-photo="lk.i7" alt="" hidden>
+          <figcaption data-cms="lk.c7">Sleek bob</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══════════ REVIEWS ══════════
+         Hidden until staff have typed at least one review into the admin
+         (Content → Reviews); js/main.js then fills it in and shows it. One review
+         at a time, its words arriving one after another. -->
+    <section class="reviews has-halo" id="reviews" data-reviews hidden>
+      <div class="halo" aria-hidden="true">
+        <span class="halo__orb halo__orb--a"></span>
+        <span class="halo__orb halo__orb--b"></span>
+        <span class="halo__orb halo__orb--c"></span>
+        <span class="halo__orb halo__orb--d"></span>
+      </div>
+      <div class="container reviews__inner">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="rv.eyebrow">Kind Words</p>
+          <h2 class="section-head__title">
+            <span data-i18n="rv.title.a">From our</span> <span class="u-serif-italic u-gradient" data-i18n="rv.title.b">guests.</span>
+          </h2>
+        </header>
+        <figure class="quote" data-reveal>
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <blockquote class="quote__text" dir="auto" aria-live="polite"></blockquote>
+          <figcaption class="quote__by">
+            <span class="quote__name" dir="auto"></span>
+            <span class="quote__nav">
+              <button class="quote__btn" type="button" aria-label="Previous review" data-i18n-aria="rv.prev" data-quote-prev>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="quote__count" dir="ltr" aria-hidden="true"></span>
+              <button class="quote__btn" type="button" aria-label="Next review" data-i18n-aria="rv.next" data-quote-next>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══════════ LOCATIONS ══════════ -->
+    <section class="locations" id="locations">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="lo.eyebrow">Visit Us</p>
+          <h2 class="section-head__title">
+            <span data-i18n="lo.title.a">Find VOG in</span> <span class="u-serif-italic u-gradient" data-i18n="lo.title.b">Riyadh &amp; Khobar.</span>
+          </h2>
+        </header>
+
+        <div class="locations__grid">
+          <article class="location" data-reveal-child>
+            <div class="location__map" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">VOG</span> <span class="u-serif-italic" data-i18n="lo.qurtoba">Qurtoba</span></h3>
+              <p class="location__addr" data-cms="lo.a1">Said Ibn Zayd Rd, Riyadh 13244</p>
+              <!-- shown once the branch has a number (admin → Content → Locations) -->
+              <a class="location__tel" href="tel:+966537222873" dir="ltr" data-cms-tel="lo.t1">+966 53 722 2873</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/RqPsWF9YAaM5PVRx8" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="location" data-reveal-child>
+            <div class="location__map location__map--alt" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">VOG</span> <span class="u-serif-italic" data-i18n="lo.olaya">Olaya</span></h3>
+              <p class="location__addr" data-cms="lo.a2">Behind Jarir Bookstore, Olaya Street, Riyadh</p>
+              <a class="location__tel" href="tel:+966546831128" dir="ltr" data-cms-tel="lo.t2">+966 54 683 1128</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/qXNEtzohy7vh8PQJ8" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="location" data-reveal-child>
+            <div class="location__map location__map--coast" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">VOG</span> <span class="u-serif-italic" data-i18n="lo.khobar">Khobar</span></h3>
+              <p class="location__addr" data-cms="lo.a3">7484 Imam Ahmad bin Hambal St, Qurtoba, Al Khobar 34235</p>
+              <a class="location__tel" href="tel:+966552661480" dir="ltr" data-cms-tel="lo.t3">+966 55 266 1480</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/AyDvfa4We75GjqgG9" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="hours" data-reveal>
+          <div class="hours__item">
+            <span class="hours__days" data-cms="hr.d1">Sunday — Thursday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t1">9:00 AM — 9:00 PM</span>
+          </div>
+          <div class="hours__item">
+            <span class="hours__days" data-cms="hr.d2">Saturday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t2">9:00 AM — 2:00 PM</span>
+          </div>
+          <div class="hours__item hours__item--closed">
+            <span class="hours__days" data-cms="hr.d3">Friday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t3">Closed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!--@footer-->
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__watermark" aria-hidden="true">Vog</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logochip">
+          <img src="../assets/logo.svg" alt="VOG Coiffure &amp; Spectrum" data-i18n-alt="a11y.logo">
+        </span>
+        <p class="footer__mission" data-cms="ft.mission">
+          A beauty salon for women in Riyadh and Khobar, devoted to hair, nails and makeup.
+        </p>
+        <!-- shown once the admin has an Instagram handle and link (Content → Footer & social) -->
+        <a class="footer__ig" href="contact.html" target="_blank" rel="noopener" data-magnetic data-cms-href="ft.igUrl" data-cms-show="ft.igUrl" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr" data-cms="ft.igHandle"></span>
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Footer — Explore" data-i18n-aria="a11y.footExplore">
+        <h4 data-i18n="ft.explore">Explore</h4>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#team" data-i18n="nav.team">Team</a>
+        <a href="#lookbook" data-i18n="nav.lookbook">Lookbook</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer — Visit" data-i18n-aria="a11y.footVisit">
+        <h4 data-i18n="ft.visit">Visit</h4>
+        <a href="#locations" data-i18n="lo.qurtoba">Qurtoba</a>
+        <a href="#locations" data-i18n="lo.olaya">Olaya</a>
+        <a href="#locations" data-i18n="lo.khobar">Khobar</a>
+        <a href="contact.html" data-i18n="ft.contact">Contact</a>
+      </nav>
+      <div class="footer__col">
+        <h4 data-i18n="ft.hours">Hours</h4>
+        <p data-cms="fh.1">Sun – Thu · 9 AM – 9 PM</p>
+        <p data-cms="fh.2">Sat · 9 AM – 2 PM</p>
+        <p class="footer__muted" data-cms="fh.3">Fri · Closed</p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p data-i18n="ft.copy">© 2026 VOG Beauty Salon. All rights reserved.</p>
+      <p class="footer__muted" data-i18n="ft.place">Riyadh &amp; Khobar, Saudi Arabia</p>
+    </div>
+  </footer>
+  <!--/@footer-->
+
+  <!--@scripts-->
+  <script>window.__I18N__ = {"meta.title":"فوغ — صالون تجميل نسائي · الرياض والخبر","meta.description":"فوغ صالون تجميل نسائي في الرياض والخبر — تصفيف الشعر والصبغات والعناية بالشعر والأظافر والمكياج وتجهيز العرائس، في أجواء هادئة وأنيقة.","a11y.home":"فوغ — الصفحة الرئيسية","a11y.logo":"شعار VOG Coiffure وسبكتروم","a11y.vog":"فوغ","a11y.navPrimary":"التنقل الرئيسي","a11y.navMobile":"قائمة الجوال","a11y.menu":"فتح القائمة","a11y.footExplore":"التذييل — استكشفي","a11y.footVisit":"التذييل — زورينا","nav.services":"الخدمات","nav.menu":"القائمة","nav.team":"الفريق","nav.lookbook":"الإطلالات","nav.locations":"الفروع","nav.join":"احجزي الآن","nav.switch":"English","mmenu.foot":"الرياض · الخبر","bk.eyebrow":"الحجز عبر واتساب","bk.title":"اختاري فرعكِ","bk.sub":"اختاري الفرع وسنفتح لكِ محادثة واتساب مع فريقه.","bk.chat":"محادثة","bk.close":"إغلاق","bk.msg":"مرحباً فوغ، أودّ حجز موعد في فرع {branch}.","hero.scroll":"مرّري","hero.sub.em":"شعر|أظافر|مكياج","mq.hair":"الشعر","mq.colour":"الصبغات","mq.nails":"الأظافر","mq.makeup":"المكياج","mq.lashes":"الرموش","mq.bridal":"العرائس","ab.eyebrow":"لمسة فوغ","ab.title.a":"ثلاثة فنون،","ab.title.b":"صالون واحد،","ab.title.c":"وكلّها لأجلكِ.","ab.link1":"خدمات الشعر","ab.link2":"خدمات الأظافر","ab.link3":"خدمات المكياج","sv.eyebrow":"خدماتنا","sv.title.a":"مصمّمة","sv.title.b":"لكل مناسبة.","sv.discover":"اكتشفي","tk.balayage":"بالاياج","tk.keratin":"كيراتين","tk.blowdry":"سشوار","tk.gel":"مانيكير جل","tk.nailart":"فنون الأظافر","tk.lashlift":"رفع الرموش","tk.brows":"رسم الحواجب","tk.bridal":"مكياج العروس","tk.hairspa":"سبا الشعر","tk.highlights":"هايلايت","mn.eyebrow":"قائمة الخدمات","mn.title.a":"اختاري","mn.title.b":"خدمتكِ.","mn.cat":"الخدمة","mn.one":"خدمة واحدة","mn.two":"خدمتان","mn.many":"{n} خدمات","mn.lots":"{n} خدمة","mn.min":"{n} دقيقة","mn.price":"{n} ر.س","mn.from":"من {price}","mn.none":"لا توجد خدمات هنا بعد.","mn.soon":"ستُنشر قائمة خدماتنا هنا قريباً.","tm.eyebrow":"فريقنا","tm.title.a":"تعرّفي على","tm.title.b":"خبيراتنا.","lk.eyebrow":"معرض الإطلالات","lk.title.a":"إطلالات","lk.title.b":"نحبّها.","rv.eyebrow":"كلمات لطيفة","rv.title.a":"من","rv.title.b":"عميلاتنا.","rv.prev":"التقييم السابق","rv.next":"التقييم التالي","lo.eyebrow":"زورينا","lo.title.a":"فوغ في","lo.title.b":"الرياض والخبر.","lo.brand":"فوغ","lo.qurtoba":"قرطبة","lo.olaya":"العليا","lo.khobar":"الخبر","lo.directions":"الاتجاهات","ft.explore":"استكشفي","ft.visit":"زورينا","ft.contact":"اتصلي بنا","ft.hours":"ساعات العمل","ft.copy":"© 2026 صالون فوغ للتجميل. جميع الحقوق محفوظة.","ft.place":"الرياض والخبر، المملكة العربية السعودية","site.name":"صالون فوغ","pg.back":"جميع الخدمات","pg.expect.eyebrow":"زيارتكِ","pg.expect.a":"ماذا","pg.expect.b":"تتوقعين.","pg.about.eyebrow":"عن الخدمة","pg.book":"احجزي هذه الخدمة","pg.menu":"القائمة الكاملة","pg.enquire":"استفسري الآن","pg.onmenu.a":"ضمن","pg.onmenu.b":"القائمة.","pg.cta.a":"مستعدة","pg.cta.b":"لموعدكِ؟","pg.cta.sub":"أرسلي لنا رسالة — سنساعدكِ في اختيار الخدمة المناسبة والوقت الأنسب لكِ.","pg.cta.call":"اتصلي بفرع {branch}","pg.more.eyebrow":"واصلي الاستكشاف","pg.more.a":"خدمات","pg.more.b":"أخرى.","ct.eyebrow":"تواصلي معنا","ct.title.a":"يسعدنا","ct.title.b":"تواصلكِ.","ct.form.title":"أرسلي لنا رسالة","ct.f.name":"الاسم","ct.f.phone":"رقم الجوال","ct.f.email":"البريد الإلكتروني (اختياري)","ct.f.branch":"الفرع المفضّل","ct.f.branchAny":"لا تفضيل","ct.f.interest":"مهتمة بـ","ct.f.general":"استفسار عام","ct.f.booking":"حجز موعد","ct.f.message":"رسالتكِ","ct.f.send":"إرسال الرسالة","ct.f.sending":"جارٍ الإرسال…","ct.f.ok":"شكراً لكِ — تم إرسال رسالتكِ. سيتواصل معكِ فريقنا قريباً.","ct.f.err":"عذراً، تعذّر إرسال الرسالة. يُرجى المحاولة بعد قليل.","ct.f.busy":"وصلنا عدد كبير من الرسائل. يُرجى المحاولة لاحقاً.","ct.f.invalid":"يُرجى مراجعة الحقول المظلّلة.","ct.f.privacy":"نستخدم بياناتكِ للرد على استفساركِ فقط.","ct.visit.eyebrow":"زورينا","ct.hours.eyebrow":"ساعات العمل","ct.follow":"تابعينا على إنستغرام"}; window.__CMS__ = {"hero.eyebrow":"صالون تجميل","hero.cities":"الرياض، الخبر","hero.title1":"جمالكِ،","hero.title2":"بأبهى صورة.","hero.sub":"صالون نسائي في الرياض والخبر — شعر وأظافر ومكياج على يد فريق يُصغي إليكِ أولاً ويمنحكِ كل الوقت.","hero.cta1":"اكتشفي خدماتنا","hero.cta2":"قائمة الخدمات","hero.img":"","hero.cap":"مقعدكِ بانتظاركِ","ab.sub":"نؤمن بأن الجمال لا يُستعجَل. استرخي، أخبرينا بما في بالكِ، وغادري وأنتِ في أجمل حالاتكِ.","ab.p1Title":"الشعر","ab.p1Text":"قصّ وصبغ وعناية لكل أنواع الشعر — من سشوار يومي إلى تغيير كامل في الإطلالة.","ab.p2Title":"الأظافر","ab.p2Text":"مانيكير وباديكير وفنون الأظافر، بدقّة متناهية في أجواء هادئة ونظيفة.","ab.p3Title":"المكياج","ab.p3Text":"ناعم وطبيعي أو بكامل التألق — مكياج ورموش وحواجب للنهار والسهرة ويوم الزفاف.","sv.t1":"تصفيف الشعر","sv.x1":"قصّات وسشوار وتسريحات للمناسبات، تُصمَّم حول ملامحكِ وشعركِ ويومكِ.","sv.t2":"صبغات الشعر","sv.x2":"بالاياج وهايلايت وصبغة كاملة — درجات مشرقة تُمزج خصيصاً لكِ.","sv.t3":"العناية بالشعر","sv.x3":"كيراتين وبروتين وجلسات ترميم عميق تُعيد لشعركِ النعومة واللمعان.","sv.t4":"الأظافر","sv.x4":"مانيكير وباديكير وجل وفنون الأظافر، بإتقان حتى آخر تفصيل.","sv.t5":"المكياج والرموش","sv.x5":"من إطلالة نهارية ناعمة إلى تألق السهرة الكامل، مع رموش وحواجب تكمّل الإطلالة.","sv.t6":"العرائس","sv.x6":"شعر ومكياج للعروس ومرافقاتها، نخطّط له معكِ من التجربة حتى يوم الزفاف.","bk.url":"","mn.sub":"اختاري الخدمة لتطّلعي على ما نقدّمه. لستِ متأكدة مما يناسبكِ؟ أرسلي لنا رسالة وسنرشدكِ.","mn.cta":"احجزي موعدكِ","tm.sub":"متخصصات في كل فنّ، يعملن معاً كفريق واحد من أجلكِ.","tm.n1":"مصففة شعر أولى","tm.r1":"القصّ والتصفيف","tm.i1":"","tm.n2":"خبيرة صبغات","tm.r2":"بالاياج وهايلايت","tm.i2":"","tm.n3":"خبيرة العناية بالشعر","tm.r3":"كيراتين وعلاجات","tm.i3":"","tm.n4":"فنانة أظافر","tm.r4":"مانيكير وفنون الأظافر","tm.i4":"","tm.n5":"خبيرة مكياج","tm.r5":"السهرات والعرائس","tm.i5":"","tm.n6":"خبيرة رموش وحواجب","tm.r6":"رموش وحواجب وخيط","tm.i6":"","lk.sub":"مختارات من إطلالات الصالون. مرّري أو اضغطي على الإطلالة لتقريبها.","lk.c1":"تموّجات ناعمة","lk.i1":"","lk.c2":"أظافر فرنسية","lk.i2":"","lk.c3":"بالاياج","lk.i3":"","lk.c4":"تسريحة عروس","lk.i4":"","lk.c5":"مكياج سهرة","lk.i5":"","lk.c6":"فنون الأظافر","lk.i6":"","lk.c7":"بوب أملس","lk.i7":"","rv.q1":"","rv.n1":"","rv.q2":"","rv.n2":"","rv.q3":"","rv.n3":"","rv.q4":"","rv.n4":"","rv.q5":"","rv.n5":"","lo.a1":"طريق سعيد بن زيد، الرياض 13244","lo.t1":"+966 53 722 2873","lo.a2":"خلف مكتبة جرير، شارع العليا، الرياض","lo.t2":"+966 54 683 1128","lo.a3":"7484 شارع الإمام أحمد بن حنبل، قرطبة، الخبر 34235","lo.t3":"+966 55 266 1480","hr.d1":"الأحد — الخميس","hr.t1":"9:00 ص — 9:00 م","hr.d2":"السبت","hr.t2":"9:00 ص — 2:00 م","hr.d3":"الجمعة","hr.t3":"مغلق","fh.1":"الأحد – الخميس · 9 ص – 9 م","fh.2":"السبت · 9 ص – 2 م","fh.3":"الجمعة · مغلق","ft.mission":"صالون تجميل نسائي في الرياض والخبر، متخصص في الشعر والأظافر والمكياج.","ft.igHandle":"","ft.igUrl":"","sp1.lead":"القصّة الجميلة تبدأ بحوار. ننظر إلى شكل وجهكِ وطبيعة شعركِ والطريقة التي تحبين تصفيفه بها — ثم نقصّ ونصفّف بما يلائم حياتكِ اليومية.","sp1.h1t":"الاستشارة أولاً","sp1.h1x":"يبدأ كل موعد بحديث عن شعركِ وروتينكِ والإطلالة التي في بالكِ.","sp1.h2t":"قصّة تليق بكِ","sp1.h2x":"قصّ دقيق ينسجم مع طبيعة شعركِ، لتحافظ تسريحتكِ على شكلها بين الزيارات.","sp1.h3t":"لمسة نهائية تدوم","sp1.h3x":"سشوار أو تصفيف نهائي، مع نصائح بسيطة لتكرار الإطلالة في المنزل.","sp1.about":"من تشذيب سريع وسشوار إلى تغيير كامل في القصّة أو تسريحة مرفوعة لسهرة خاصة، تمنح مصففاتنا كل إطلالة وقتها لتخرج كما يجب. أخبرينا عن المناسبة وسنقترح القصّة واللمسة النهائية الأنسب لكِ.","sp1.tags":"قصّ وسشوار، تغيير القصّة، سشوار، تسريحات مرفوعة، تصفيف المناسبات، تشذيب الغرّة","sp2.lead":"لون يبدو كأنه لونكِ منذ البداية. من خصلات ناعمة بلمسة شمس إلى تغيير كامل في الدرجة، يُمزج كل لون خصيصاً لكِ ويوضع بعناية.","sp2.h1t":"استشارة اللون","sp2.h1x":"ننظر إلى لون بشرتكِ ولونكِ الطبيعي ومقدار العناية التي تفضّلينها قبل أن نمزج أي لون.","sp2.h2t":"لون يوضع باليد","sp2.h2x":"بالاياج وهايلايت ولولايت توضع يدوياً لتمنح شعركِ عمقاً وحركة ونمواً طبيعياً.","sp2.h3t":"لمعان وصحة","sp2.h3x":"التونر والغلوس وعلاجات تقوية الروابط تحافظ على لمعان الشعر المصبوغ وقوّته.","sp2.about":"سواء أردتِ تغطية الشيب أو إضاءة لونكِ الطبيعي أو تجربة شيء جديد، تخطّط خبيرات الصبغة لونكِ بما يحافظ على صحة شعركِ. ننصح باستشارة قصيرة قبل موعد الصبغة الأول.","sp2.tags":"بالاياج، هايلايت، صبغة كاملة، صبغ الجذور، تونر وغلوس، تصحيح اللون","sp3.lead":"الشعر الصحي أساس كل تسريحة. علاجاتنا تُعيد النعومة والقوة واللمعان — سواء كان شعركِ جافاً أو مصبوغاً أو يحتاج فقط إلى استراحة.","sp3.h1t":"فحص أولاً","sp3.h1x":"نفحص شعركِ وفروة رأسكِ أولاً، ثم نختار العلاج الذي يلبّي حاجتهما فعلاً.","sp3.h2t":"ترميم عميق","sp3.h2x":"جلسات كيراتين وبروتين وترطيب تهذّب التجعّد وتعيد بناء الشعر من الداخل.","sp3.h3t":"من الجذور إلى الأطراف","sp3.h3x":"عناية بفروة الرأس وأقنعة مغذّية، تُختتم بغسل مريح وسشوار.","sp3.about":"الحرارة والصبغات والمناخ تترك أثرها على الشعر. سلسلة من العلاجات — أو جلسة ترطيب عميق واحدة قبل مناسبة — تُعيد إليه النعومة وسهولة التصفيف. وستقترح عليكِ خبيرتكِ روتيناً بسيطاً للحفاظ على النتيجة في المنزل.","sp3.tags":"كيراتين، علاج البروتين، ترطيب عميق، العناية بفروة الرأس، سبا الشعر، ترميم الروابط","sp4.lead":"يدان وقدمان بأجمل مظهر، بإتقان حتى آخر تفصيل. استرخي في أجواء هادئة ونظيفة بينما تتولّى خبيراتنا التشكيل والعناية والطلاء.","sp4.h1t":"تحضير بعناية","sp4.h1x":"تشكيل الأظافر والعناية بالجلد المحيط ونقع لطيف، بأدوات معقّمة لكل عميلة.","sp4.h2t":"لون يدوم","sp4.h2x":"طلاء كلاسيكي أو جل أو تركيب، بتشكيلة واسعة من الدرجات من الهادئة إلى الجريئة.","sp4.h3t":"اللمسة الأخيرة","sp4.h3x":"فنون الأظافر والفرنش، وتدليك مغذٍّ لليدين أو القدمين في الختام.","sp4.about":"من تشكيل وطلاء سريع إلى جلسة سبا كاملة لليدين والقدمين، العناية بالأظافر في فوغ هادئة ودقيقة. أحضري صورة للتصميم الذي يعجبكِ، أو دعي خبيراتنا يقترحن ما يناسب الموسم وأسلوبكِ.","sp4.tags":"مانيكير، باديكير، طلاء جل، تركيب أظافر، فنون الأظافر، باديكير سبا","sp5.lead":"مكياج يشبهكِ في أجمل أيامكِ. ناعم وطبيعي أو بكامل التألق — يُصمَّم حول ملامحكِ وإطلالتكِ والمناسبة.","sp5.h1t":"مصمَّم لكِ","sp5.h1x":"نتحدث عن المناسبة وفستانكِ والإطلالة التي تحبينها قبل أن نمسك الفرشاة.","sp5.h2t":"البشرة أولاً","sp5.h2x":"تحضير دقيق للبشرة، ليثبت مكياجكِ بجمال ويدوم طوال السهرة.","sp5.h3t":"عيون تكمّل الإطلالة","sp5.h3x":"رموش وحواجب تُرسم وتُنسَّق لتكتمل بها الإطلالة.","sp5.about":"سواء كانت خطوبة أو تخرّجاً أو زفافاً تحضرينه أو مجرد سهرة، تبتكر خبيرات المكياج إطلالة تظهر بجمال في الصور وتشعرين معها بالراحة. ويمكن إضافة خدمات الرموش والحواجب إلى أي موعد.","sp5.tags":"مكياج نهاري، مكياج سهرة، تركيب رموش، رفع الرموش، رسم الحواجب، صبغ الحواجب","sp6.lead":"إطلالة زفافكِ، نخطّط لها معكِ من التجربة الأولى حتى اللمسة الأخيرة. شعر ومكياج للعروس — ولمن يحتفلن إلى جانبها.","sp6.h1t":"تجربة أولاً","sp6.h1x":"نصمّم شعركِ ومكياجكِ ونجرّبهما قبل اليوم الموعود، فلا مفاجآت.","sp6.h2t":"صباح هادئ","sp6.h2x":"جدول زمني يُرتَّب حول يومكِ، مع فريق يحافظ على هدوء كل شيء.","sp6.h3t":"مرافقاتكِ أيضاً","sp6.h3x":"تصفيف ومكياج للأمهات والأخوات والصديقات، ليكون الجميع جاهزاً معاً.","sp6.about":"حجوزات العرائس تتم بعد استشارة. أخبرينا بتاريخ زفافكِ وفستانكِ والإطلالة التي في بالكِ، وسنجهّز باقة لكِ ولمرافقاتكِ — تشمل التجربة ويوم الزفاف، والعناية بالأظافر والبشرة في الأسابيع السابقة.","sp6.tags":"تسريحة العروس، مكياج العروس، جلسة تجربة، ليلة الحناء، مرافقات العروس، عناية ما قبل الزفاف","ct.lead":"لديكِ سؤال عن خدمة، أو ترغبين في الحجز؟ أرسلي لنا رسالة واذكري الفرع والخدمة التي تفكرين بها، وسيتواصل معكِ فريقنا."}; window.__MENU__ = {"items":[{"cat":"hair-styling","name":"Cut & Blow-dry","nameAr":"قصّ وسشوار","note":"Consultation, wash, cut and finish","noteAr":"استشارة وغسل وقصّ وتصفيف","mins":60,"price":null,"from":false},{"cat":"hair-styling","name":"Blow-dry","nameAr":"سشوار","note":"Wash and a smooth or bouncy finish","noteAr":"غسل وتصفيف ناعم أو مموّج","mins":45,"price":null,"from":false},{"cat":"hair-styling","name":"Hair Styling","nameAr":"تصفيف الشعر","note":"Waves, curls or sleek and straight","noteAr":"تموّجات أو كيرلي أو أملس","mins":45,"price":null,"from":false},{"cat":"hair-styling","name":"Occasion Updo","nameAr":"تسريحة مرفوعة للمناسبات","note":"Pinned and set for the evening","noteAr":"تثبيت يدوم طوال السهرة","mins":75,"price":null,"from":false},{"cat":"hair-styling","name":"Fringe Trim","nameAr":"تشذيب الغرّة","note":"A quick tidy between cuts","noteAr":"ترتيب سريع بين القصّات","mins":15,"price":null,"from":false},{"cat":"hair-colour","name":"Root Touch-up","nameAr":"صبغ الجذور","note":"Regrowth colour and gloss","noteAr":"تغطية الجذور مع لمعة","mins":90,"price":null,"from":false},{"cat":"hair-colour","name":"Full Colour","nameAr":"صبغة كاملة","note":"Roots to ends, one shade","noteAr":"من الجذور إلى الأطراف بدرجة واحدة","mins":120,"price":null,"from":false},{"cat":"hair-colour","name":"Highlights","nameAr":"هايلايت","note":"Foils for brightness and dimension","noteAr":"خصلات تمنح الشعر إشراقاً وعمقاً","mins":150,"price":null,"from":false},{"cat":"hair-colour","name":"Balayage","nameAr":"بالاياج","note":"Hand-painted, with a soft grow-out","noteAr":"تلوين يدوي بتدرّج ناعم","mins":180,"price":null,"from":false},{"cat":"hair-colour","name":"Toner & Gloss","nameAr":"تونر وغلوس","note":"Refreshes shade and shine","noteAr":"يجدّد الدرجة واللمعان","mins":45,"price":null,"from":false},{"cat":"hair-care","name":"Keratin Treatment","nameAr":"علاج الكيراتين","note":"Smooths frizz for weeks","noteAr":"يهذّب التجعّد لأسابيع","mins":150,"price":null,"from":false},{"cat":"hair-care","name":"Protein Treatment","nameAr":"علاج البروتين","note":"Rebuilds strength and elasticity","noteAr":"يعيد للشعر قوّته ومرونته","mins":120,"price":null,"from":false},{"cat":"hair-care","name":"Deep Conditioning Mask","nameAr":"قناع الترطيب العميق","note":"Intense moisture, with a blow-dry","noteAr":"ترطيب مكثّف مع سشوار","mins":45,"price":null,"from":false},{"cat":"hair-care","name":"Scalp Ritual","nameAr":"جلسة فروة الرأس","note":"Exfoliation, massage and serum","noteAr":"تقشير وتدليك وسيروم","mins":40,"price":null,"from":false},{"cat":"nails","name":"Classic Manicure","nameAr":"مانيكير كلاسيكي","note":"Shape, cuticle care and polish","noteAr":"تشكيل وعناية وطلاء","mins":40,"price":null,"from":false},{"cat":"nails","name":"Gel Manicure","nameAr":"مانيكير جل","note":"Long-lasting gel colour","noteAr":"لون جل يدوم طويلاً","mins":50,"price":null,"from":false},{"cat":"nails","name":"Classic Pedicure","nameAr":"باديكير كلاسيكي","note":"Soak, care and polish","noteAr":"نقع وعناية وطلاء","mins":50,"price":null,"from":false},{"cat":"nails","name":"Spa Pedicure","nameAr":"باديكير سبا","note":"Scrub, mask and massage","noteAr":"تقشير وقناع وتدليك","mins":70,"price":null,"from":false},{"cat":"nails","name":"Nail Art","nameAr":"فنون الأظافر","note":"Per design, on any manicure","noteAr":"حسب التصميم، مع أي مانيكير","mins":20,"price":null,"from":false},{"cat":"makeup","name":"Day Makeup","nameAr":"مكياج نهاري","note":"A soft, natural finish","noteAr":"لمسة ناعمة وطبيعية","mins":45,"price":null,"from":false},{"cat":"makeup","name":"Evening Makeup","nameAr":"مكياج سهرة","note":"Full glamour, long-wearing","noteAr":"تألق كامل يدوم طويلاً","mins":60,"price":null,"from":false},{"cat":"makeup","name":"Lash Lift","nameAr":"رفع الرموش","note":"Curl and tint for natural lashes","noteAr":"رفع وصبغ للرموش الطبيعية","mins":50,"price":null,"from":false},{"cat":"makeup","name":"Lash Extensions","nameAr":"تركيب الرموش","note":"Classic set","noteAr":"مجموعة كلاسيكية","mins":90,"price":null,"from":false},{"cat":"makeup","name":"Brow Shaping","nameAr":"رسم الحواجب","note":"Threading or wax, with tint","noteAr":"بالخيط أو الشمع، مع الصبغ","mins":20,"price":null,"from":false},{"cat":"bridal","name":"Bridal Trial","nameAr":"تجربة العروس","note":"Hair and makeup, tested ahead","noteAr":"تجربة الشعر والمكياج مسبقاً","mins":120,"price":null,"from":false},{"cat":"bridal","name":"Bridal Hair","nameAr":"تسريحة العروس","note":"On the day, with touch-ups","noteAr":"يوم الزفاف، مع اللمسات الأخيرة","mins":90,"price":null,"from":false},{"cat":"bridal","name":"Bridal Makeup","nameAr":"مكياج العروس","note":"On the day, with lashes","noteAr":"يوم الزفاف، مع الرموش","mins":90,"price":null,"from":false},{"cat":"bridal","name":"Bridal Party","nameAr":"مرافقات العروس","note":"Hair or makeup, per guest","noteAr":"شعر أو مكياج، لكل ضيفة","mins":60,"price":null,"from":false}]};</script>
+  <script src="../js/cms.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/menu.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+  <!--/@scripts-->
+<script>
+/* review copy: point links set by the page's scripts at this folder's files */
+(function linkFixer(cfg) {
+  function fix(v) {
+    if (!v || v.charAt(0) !== "/" || v.charAt(1) === "/") return v;
+    var m = /^([^?#]*)([^#]*)(.*)$/.exec(v);
+    var p = m[1].replace(/\/+$/, "") || "/";
+    var tail = m[2] + m[3];
+    var r = cfg.redirects[p];
+    if (r) { p = r.path; tail = m[2] + (m[3] || r.hash); }
+    if (cfg.pages[p]) return cfg.root + cfg.pages[p] + tail;
+    if (/^\/(css|js|assets|uploads)\//.test(p)) return cfg.root + p.slice(1) + tail;
+    return v;
+  }
+  function attr(el, name) {
+    var v = el.getAttribute(name);
+    var f = fix(v);
+    if (f !== v) el.setAttribute(name, f);
+  }
+  function sweep(root) {
+    root.querySelectorAll("[href], [src]").forEach(function (el) {
+      if (el.hasAttribute("href")) attr(el, "href");
+      if (el.hasAttribute("src")) attr(el, "src");
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      if (el.getAttribute("href") !== cfg.alt) el.setAttribute("href", cfg.alt);
+    });
+  }
+  sweep(document);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === "attributes") { attr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute("href")) attr(n, "href");
+        if (n.hasAttribute("src")) attr(n, "src");
+        sweep(n);
+      });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["href", "src"] });
+})({"root":"../","alt":"../index.html","pages":{"/":"index.html","/ar":"ar/index.html","/contact":"contact.html","/services/hair-styling":"services/hair-styling.html","/services/nails":"services/nails.html","/services/makeup":"services/makeup.html","/services/hair-colour":"services/hair-colour.html","/services/hair-care":"services/hair-care.html","/services/bridal":"services/bridal.html","/ar/contact":"ar/contact.html","/ar/services/hair-styling":"ar/services/hair-styling.html","/ar/services/nails":"ar/services/nails.html","/ar/services/makeup":"ar/services/makeup.html","/ar/services/hair-colour":"ar/services/hair-colour.html","/ar/services/hair-care":"ar/services/hair-care.html","/ar/services/bridal":"ar/services/bridal.html"},"redirects":{}});
+</script>
+</body>
+</html>

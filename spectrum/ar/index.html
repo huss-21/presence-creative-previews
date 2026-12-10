@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبكتروم — مركز العافية النسائي · الرياض والخبر</title>
+  <meta name="description" content="وجهة العافية الأولى في المملكة العربية السعودية للنساء والفتيات — تجمع اللياقة والتغذية والجمال. فروعنا في الرياض والخبر.">
+
+  <!-- The @head / @nav / @footer / @scripts blocks are reused by the inner pages (pages.js) -->
+  <!--@head-->
+  <!-- phones: the browser bar takes the page's cream; the page always shows as
+       designed (some phones and apps would otherwise darken it on their own); and
+       phone numbers are linked where the page links them, not guessed at -->
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-spectrum.svg">
+  <!--/@head-->
+  <!-- without JavaScript nothing would ever lift the loader -->
+  <noscript><style>#preloader { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <!-- The Spectrum half of assets/logo.svg, inlined so js/main.js can assemble it.
+       Path data and fills are copied verbatim from the logo; the two masks hold
+       hand-authored "pen" strokes that follow the swoosh and the S, so those
+       filled outlines can be drawn on. -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg class="preloader__logo" viewBox="598 -2 740 742" focusable="false" aria-hidden="true">
+      <defs>
+        <mask id="plMaskSwoosh" maskUnits="userSpaceOnUse" x="560" y="-40" width="820" height="820">
+          <path class="preloader__pen preloader__pen--swoosh" d="M805,-5 C760,24 708,85 699,150 C691,215 708,275 734,333 L771,372 C784,398 797,450 803,500 C808,545 802,575 791,604 L779,635 C761,672 734,705 686,741"/>
+        </mask>
+        <mask id="plMaskS" maskUnits="userSpaceOnUse" x="560" y="-40" width="820" height="820">
+          <path class="preloader__pen preloader__pen--s" d="M819.5,398 L819.5,350 C819.5,331 805,321 785,321 C765,321 750,333 750,353 L750,400 C750,432 772,458 790,490 C800,506 820,512 820,540 L820,588 C820,606 806,616 785,616 C764,616 750,606 750,588 L750,532"/>
+        </mask>
+      </defs>
+      <!-- the S (upper and lower halves) -->
+      <g class="preloader__s" mask="url(#plMaskS)">
+        <path fill="#cc0e12" d="M764.66,349.56l-.4,41.69c-.09,9.56,1.7,17.98,4.68,27.11,7.23,22.13,13.29,43.88,17.12,66.83.29,1.77.49,3.45-.29,5.29l-37.85-58.04c-6.74-10.33-11.77-21.68-11.68-34.14l.35-51.12c.14-20.75,15.4-35.77,35.71-37.69,10.94-1.03,21.6-1.5,32.42,1.08,20.77,4.95,29.3,20.38,29.29,41.73l-.03,40.71-28.73.02-.47-43.64c-.07-6.33-2.75-12.71-8.89-14.92-7.24-2.61-16.05-2.38-22.95.68-5.43,2.41-8.22,8.35-8.28,14.43Z"/>
+        <path fill="#cb0e11" d="M736.13,540.52l28.67-.12.68,49.41c.1,6.96,4.77,12.94,11.29,14.74,10.7,2.96,25,.86,28.57-9.02,10.46-28.94,13.72-59.24,11.04-90.14l-2.13-24.55c9.98,13.01,18.35,27.57,19.35,44.57,1.35,22.96,1.59,45.83-.18,68.22-1.38,17.39-14.56,30.01-30.55,33.36-13.07,2.74-25.37,2.72-38.14-.31-16.83-4-28.05-17.72-28.19-35.23l-.41-50.93Z"/>
+      </g>
+      <!-- the swoosh line (upper arc, middle, tail) -->
+      <g class="preloader__swoosh" mask="url(#plMaskSwoosh)">
+        <path d="M741.09,319.39c-4.33,4.56-6.69,9.73-8.52,16.08-2.83-3.09-4.11-6.92-5.99-10.77-20.61-42.04-36.66-81.49-38.21-129.72l1.11-28.39c2.17-22.66,6.93-44.11,15.79-65.24,17.07-40.71,45.85-75.31,82.55-99.9,3.77-2.53,7.95-1.49,10.34,1.25,1.89,2.16,2.98,8.02-.42,10.32-50.8,34.37-84.43,85.01-92.22,145.94-7.94,62.1,9.36,106.75,35.58,160.43Z"/>
+        <path d="M783.3,598.67c18.77-56.59,14.75-104.06-2.18-160.39l-9.65-32.08c-3.2-10.65-1.32-21.68-.95-33.59,11.59,23.35,20.67,46.79,28.5,71.65,7.57,24.05,11.57,47.7,12.69,73.1,1.17,26.34-2.76,52.22-12.01,76.88-2.05,5.46-11.56,5.74-16.4,4.44Z"/>
+        <path d="M705.52,734c-4.75,3.49-9.06,5.24-13.89,2.4-3.37-1.98-4.48-9.31-.49-12.06,33.74-23.26,60.75-53.5,79.21-89.98l17.24.98c-18.75,39.26-46.86,72.81-82.07,98.67Z"/>
+      </g>
+      <!-- the three dots, top to bottom: amber, orange-red, crimson -->
+      <g class="preloader__dots">
+        <path class="preloader__dot" fill="#fc780d" d="M641.04,402.07c-29.17-7.65-43.23-40.09-30.25-66.37,13.2-26.73,46.82-35.26,71.21-17.17,18.43,13.67,23.92,38.23,14.11,58.37-9.94,20.4-32.6,31.05-55.07,25.17Z"/>
+        <path class="preloader__dot" fill="#f54103" d="M690.35,498.53c-11.08,13.48-27.04,19.46-44.35,16.98-20.89-2.99-36.48-19.27-39.52-39.27-3.21-21.07,8.09-41.14,27.51-49.76,20.41-9.07,43.42-3.61,56.93,13.36,13.53,16.99,13.52,41.55-.56,58.69Z"/>
+        <path class="preloader__dot" fill="#c90b0f" d="M655.99,628.37c-22.14,1.05-41.41-12.49-47.76-32.9-6.61-21.24,2.26-43.79,22.06-55,17.22-9.74,38.44-8.02,53.79,4.76,14.73,12.26,20.79,32.37,13.97,52.03-5.95,17.13-22.23,30.17-42.06,31.11Z"/>
+      </g>
+      <!-- "pectrum", left to right -->
+      <g class="preloader__word">
+        <path class="preloader__letter" fill="#f04304" d="M869.57,617.5l-.26,38.33-16.27-.04v-175.49s15.05-.16,15.05-.16l.89,10.61c6.49-12.28,22.71-15.24,32.63-6.01,4.06,3.78,6.84,10.55,6.83,16.31l-.24,107.96c-.03,11.32-8.98,19.35-18.94,19.45-8.57.09-14.71-3.29-19.68-10.95ZM873.31,609.91c2.9,3.76,7.27,5.15,11.38,3.64,3.39-1.25,7.1-4.88,7.1-9.82l-.03-100.92c0-4.33-3.73-7.62-6.26-8.78-3.33-1.53-7.44-1.2-10.61,1.19-3.61,2.73-5.32,7.32-5.32,12.17l.11,91.77c0,4.04,1.48,7.95,3.63,10.74Z"/>
+        <path class="preloader__letter" fill="#f04404" d="M965.09,581.38l16.68-.54-.37,26.63c-.15,10.71-8.68,18.61-19.07,20.28-5.57.9-10.99.88-16.68-.04-10.02-1.62-18.5-9.47-18.5-20.54l.04-104.7c0-12.59,9.12-20.79,20.53-22.57l10.67-.08c12.19-.09,21.38,8.47,23.28,21.11l.2,57.03-38.28.21.07,46.05c.07,6.46,3.85,11.1,9.82,11.33,5.97.23,11.14-4.1,11.24-10.62l.37-23.55ZM965.27,543.09l-.67-42.32c-.1-6.54-7.58-9.33-12.82-8.16-5.81,1.3-8.28,6.29-8.25,12.4l.2,38.17,21.54-.08Z"/>
+        <path class="preloader__letter" fill="#ef4504" d="M1036.08,604.78l.09-24.51c5.37-.84,10.14-.62,16.36-.06l-.83,30.71c-.38,13.94-22.37,22.42-39.98,14.57-5.82-2.59-11.14-9-11.13-16.12l.16-107.08c.02-12.9,10.29-21.39,21.77-22.46l9.88.03c10.35.03,19,7.95,20.24,18.85l.38,28.54-15.79-.02-.42-23.73c-.11-5.95-3.97-10.26-9.35-10.44-4.91-.17-10.23,3.16-10.26,9.43l-.38,101.71c-.03,6.24,2.86,10.65,8.73,11.18,5.87.53,10.51-3.54,10.53-10.59Z"/>
+        <path class="preloader__letter" fill="#ef4204" d="M1101.85,627.17c-6.28.58-12.57.71-18.55-1.12-6.88-2.1-9.96-7.5-9.97-14.91l-.07-117.69-8.8-.54-.05-12.45,8.57-.34.46-18.35,16.13-6.37.42,24.77,11.88.14.03,12.76-12.13.32-.09,113.77c-.01,4.31,1.83,7.3,6.44,7.46,1.9.06,3.91,0,5.76.73l-.03,11.81Z"/>
+        <path class="preloader__letter" fill="#ef4404" d="M1157.16,496.49c-9.42-1.61-21.06,3.29-21.1,13.87l-.45,116.83c-5.28.78-10.86.99-16.58.16v-146.85l15.51-.2.8,11.45c4.79-7.79,12.42-12.52,22.01-11.55.37,5.29.89,10.22-.19,16.31Z"/>
+        <path class="preloader__letter" fill="#f04605" d="M1229.54,480.49l.1,147.17-15.11-.09-.96-10.88c-5.61,8.72-14.14,13.57-24.79,11.34-7.54-1.58-14.1-9.18-14.13-17.74l-.45-129.66,16.64-.18.3,123.38c0,3.12,1.86,6.29,3.46,7.83,1.99,1.92,6.04,2.79,9.68,1.6,4.38-1.42,8.65-6.67,8.66-12.11l.25-120.6,16.35-.05Z"/>
+        <path class="preloader__letter" fill="#f04304" d="M1300.22,627.02c-5.59,1.22-10.91,1.11-16.39.55l-.19-122.49c0-4.22-2.35-8.49-5.28-9.59-4.1-1.54-8.67-.58-11.17,3.08-2.64,3.85-2.93,8.81-2.94,13.83v114.94s-16.08.26-16.08.26l-.03-146.94,15.47-.34.85,10.58c4.99-8.73,13.8-13.05,23.6-10.54,4.89,1.26,8.4,4.69,10.73,9.05,6.48-9.91,19.75-12.91,29.35-6.19,4.74,3.32,7.31,9.91,7.33,15.82l.35,128.15c-5.27.72-10.25.93-16.4.28l-.28-124c-.01-6.18-5.54-10.38-10.79-8.85-3.36.98-7.86,4.26-7.87,8.52l-.26,123.87Z"/>
+      </g>
+    </svg>
+    <div class="preloader__curtain"></div>
+  </div>
+
+  <!--@nav-->
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Spectrum home" data-i18n-aria="a11y.home">
+        <img class="nav__logo-img" src="../assets/logo-spectrum.svg" alt="Spectrum" data-i18n-alt="a11y.spectrum">
+      </a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-aria="a11y.navPrimary">
+        <a href="#philosophy" class="nav__link" data-nav data-i18n="nav.philosophy">Philosophy</a>
+        <a href="#programs" class="nav__link" data-nav data-i18n="nav.programs">Programs</a>
+        <a href="#coaches" class="nav__link" data-nav data-i18n="nav.coaches">Coaches</a>
+        <a href="#schedule" class="nav__link" data-nav data-i18n="nav.schedule">Schedule</a>
+        <a href="#locations" class="nav__link" data-nav data-i18n="nav.locations">Locations</a>
+      </nav>
+      <div class="nav__actions">
+        <!-- language switch: /ar is this same page in Arabic (js/i18n.js flips it back to English there) -->
+        <a href="index.html" class="nav__lang" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+        <!-- opens the branch chooser below (WhatsApp); goes to the booking link instead once the
+             admin has one (js/cms.js). The Contact page is the fallback without JavaScript. -->
+        <a href="contact.html" class="btn btn--small" data-magnetic data-book>
+          <span class="btn__label" data-i18n="nav.join">Book Now</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <nav class="mmenu__links" aria-label="Mobile" data-i18n-aria="a11y.navMobile">
+      <a href="#philosophy" class="mmenu__link" data-i18n="nav.philosophy">Philosophy</a>
+      <a href="#programs" class="mmenu__link" data-i18n="nav.programs">Programs</a>
+      <a href="#coaches" class="mmenu__link" data-i18n="nav.coaches">Coaches</a>
+      <a href="#schedule" class="mmenu__link" data-i18n="nav.schedule">Schedule</a>
+      <a href="#locations" class="mmenu__link" data-i18n="nav.locations">Locations</a>
+      <a href="index.html" class="mmenu__link mmenu__link--ar" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+    </nav>
+    <div class="mmenu__foot">
+      <p data-i18n="mmenu.foot">Riyadh · Khobar</p>
+      <p dir="ltr" data-cms="lo.t1">+966 53 722 2873</p>
+    </div>
+  </div>
+
+  <!-- ══════════ BOOK ON WHATSAPP ══════════ -->
+  <!-- Opened by every [data-book] button (js/main.js). Each row is a WhatsApp chat
+       with one branch; the link is built from that branch's phone number, the one
+       staff edit under Locations. Once the admin has a booking link, the buttons go
+       there instead and this is never shown. -->
+  <dialog class="book" id="bookDialog" aria-labelledby="bookTitle">
+    <div class="book__panel">
+      <button class="book__close" type="button" aria-label="Close" data-i18n-aria="bk.close" data-book-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="book__eyebrow" data-i18n="bk.eyebrow">Book on WhatsApp</p>
+      <h2 class="book__title" id="bookTitle" data-i18n="bk.title">Choose your branch</h2>
+      <p class="book__sub" data-i18n="bk.sub">Pick a branch and we'll open a WhatsApp chat with its team.</p>
+      <ul class="book__list">
+        <li>
+          <a class="book__branch" href="https://wa.me/966537222873" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.qurtoba">Qurtoba</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t1">+966 53 722 2873</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966546831128" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.olaya">Olaya</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t2">+966 54 683 1128</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966552661480" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.khobar">Khobar</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t3">+966 55 266 1480</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  <!--/@nav-->
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__aurora" aria-hidden="true">
+        <div class="aurora aurora--1"></div>
+        <div class="aurora aurora--2"></div>
+        <div class="aurora aurora--3"></div>
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__dots" aria-hidden="true">
+        <span class="hero-dot hero-dot--1" data-depth="18"></span>
+        <span class="hero-dot hero-dot--2" data-depth="32"></span>
+        <span class="hero-dot hero-dot--3" data-depth="24"></span>
+        <span class="hero-dot hero-dot--4" data-depth="40"></span>
+        <span class="hero-dot hero-dot--5" data-depth="14"></span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-hero-fade>
+            <span class="hero__eyebrow-line"></span>
+            <!-- the city flips through the list in hero.cities (js/main.js); screen readers get the whole list once -->
+            <span><span data-cms="hero.eyebrow">Women's Wellness Center</span> <span aria-hidden="true">·</span> <span class="flip" data-flip data-cms-list="hero.cities"><span class="u-sr-only">Riyadh, Khobar</span><span class="flip__word is-active" aria-hidden="true">Riyadh</span><span class="flip__word" aria-hidden="true">Khobar</span></span></span>
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__line"><span data-split data-cms="hero.title1">Become your most</span></span>
+            <span class="hero__line hero__line--accent"><span class="u-serif-italic u-gradient" data-split data-cms="hero.title2">radiant self.</span></span>
+          </h1>
+          <p class="hero__sub" data-hero-fade data-cms="hero.sub" data-i18n-em="hero.sub.em">
+            Saudi Arabia's premier wellness destination for women &amp; girls —
+            uniting <em>fitness</em>, <em>nutrition</em> and <em>beauty</em> under one luminous roof.
+          </p>
+          <div class="hero__cta" data-hero-fade>
+            <a href="#programs" class="btn btn--gradient" data-magnetic>
+              <span class="btn__label" data-cms="hero.cta1">Begin Your Journey</span>
+              <svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#philosophy" class="btn btn--ghost" data-magnetic>
+              <span class="btn__label" data-cms="hero.cta2">Our Philosophy</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__deck" data-hero-fade>
+          <div class="deck" id="deck" role="group" tabindex="0" aria-label="Life at Spectrum — photo shuffle. Press Enter to shuffle." data-i18n-aria="a11y.deck">
+            <figure class="deck__card">
+              <img src="../uploads/hero-1-coaching.jpg" alt="Coaching at Spectrum" loading="eager" data-cms-src="deck.img1" data-i18n-alt="deck.alt1">
+              <figcaption data-cms="deck.cap1">Strength &amp; grace</figcaption>
+            </figure>
+            <figure class="deck__card">
+              <img src="../uploads/hero-2-training.jpg" alt="Spectrum training session" loading="lazy" data-cms-src="deck.img2" data-i18n-alt="deck.alt2">
+              <figcaption data-cms="deck.cap2">Train with heart</figcaption>
+            </figure>
+            <figure class="deck__card">
+              <img src="../uploads/hero-3-studio.jpg" alt="Inside the Spectrum studio" loading="lazy" data-cms-src="deck.img3" data-i18n-alt="deck.alt3">
+              <figcaption data-cms="deck.cap3">The Spectrum floor</figcaption>
+            </figure>
+            <figure class="deck__card">
+              <img src="../uploads/hero-4-center.jpg" alt="Spectrum wellness center" loading="lazy" data-cms-src="deck.img4" data-i18n-alt="deck.alt4">
+              <figcaption data-cms="deck.cap4">Where women shine</figcaption>
+            </figure>
+          </div>
+          <button class="deck__shuffle" id="deckShuffle" aria-label="Shuffle photos" data-i18n-aria="a11y.shuffle">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h3l6 7h4m0 0-2-2m2 2-2 2m2-9h-4l-1.6 1.9M1.5 11.5h3l1.6-1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="deck.shuffle">Shuffle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__scroll" data-hero-fade aria-hidden="true">
+        <span class="hero__scroll-label" data-i18n="hero.scroll">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ══════════ WELLNESS INTERACTIVE ══════════ -->
+    <section class="wellness" id="wellness" aria-label="Interactive wellness" data-i18n-aria="a11y.wellness">
+      <div class="container wellness__grid">
+
+        <article class="wcard wcard--breath" data-reveal>
+          <header class="wcard__head">
+            <p class="wcard__eyebrow" data-i18n="breath.eyebrow">Take a moment</p>
+            <h2 class="wcard__title"><span data-i18n="breath.title.a">One mindful</span> <span class="u-serif-italic u-gradient" data-i18n="breath.title.b">breath.</span></h2>
+          </header>
+          <div class="breath" id="breath">
+            <div class="breath__rings" aria-hidden="true">
+              <span class="breath__ring breath__ring--1"></span>
+              <span class="breath__ring breath__ring--2"></span>
+              <span class="breath__ring breath__ring--3"></span>
+            </div>
+            <div class="breath__orb" id="breathOrb" aria-hidden="true"></div>
+            <p class="breath__cue" id="breathCue" aria-live="polite" data-i18n="breath.ready">Ready?</p>
+          </div>
+          <button class="btn btn--ghost wcard__btn" id="breathBtn" data-magnetic>
+            <span class="btn__label" data-i18n="breath.begin">Begin Breathing</span>
+          </button>
+        </article>
+
+        <article class="wcard wcard--bmi" data-reveal>
+          <header class="wcard__head">
+            <p class="wcard__eyebrow" data-i18n="bmi.eyebrow">Know your starting point</p>
+            <h2 class="wcard__title"><span data-i18n="bmi.title.a">Wellness</span> <span class="u-serif-italic u-gradient" data-i18n="bmi.title.b">check.</span></h2>
+          </header>
+
+          <div class="bmi">
+            <div class="bmi__row">
+              <label class="bmi__label" for="bmiHeight" data-i18n="bmi.height">Height</label>
+              <input class="bmi__range" type="range" id="bmiHeight" min="140" max="200" value="164" step="1">
+              <output class="bmi__value" id="bmiHeightOut" for="bmiHeight">164 cm</output>
+            </div>
+            <div class="bmi__row">
+              <label class="bmi__label" for="bmiWeight" data-i18n="bmi.weight">Weight</label>
+              <input class="bmi__range" type="range" id="bmiWeight" min="40" max="140" value="62" step="1">
+              <output class="bmi__value" id="bmiWeightOut" for="bmiWeight">62 kg</output>
+            </div>
+
+            <div class="bmi__result">
+              <div class="bmi__readout">
+                <span class="bmi__number" id="bmiNumber">23.1</span>
+                <span class="bmi__cat" id="bmiCat">Healthy range</span>
+              </div>
+              <div class="bmi__scale" aria-hidden="true">
+                <span class="bmi__marker" id="bmiMarker"></span>
+              </div>
+              <p class="bmi__note" data-i18n="bmi.note">A gentle guide, not a diagnosis — our coaches read the whole picture.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <div class="marquee__group">
+          <span class="marquee__item" data-i18n="mq.fitness">Fitness</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.nutrition">Nutrition</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.beauty">Beauty</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.fitness">Fitness</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.nutrition">Nutrition</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.beauty">Beauty</span><span class="marquee__sep">✦</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item" data-i18n="mq.fitness">Fitness</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.nutrition">Nutrition</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.beauty">Beauty</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.fitness">Fitness</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item" data-i18n="mq.nutrition">Nutrition</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item marquee__item--outline" data-i18n="mq.beauty">Beauty</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ PHILOSOPHY ══════════ -->
+    <section class="philosophy has-halo" id="philosophy">
+      <!-- soft light behind the glass cards: frosted glass needs colour to refract -->
+      <div class="halo" aria-hidden="true">
+        <span class="halo__orb halo__orb--a"></span>
+        <span class="halo__orb halo__orb--b"></span>
+        <span class="halo__orb halo__orb--c"></span>
+        <span class="halo__orb halo__orb--d"></span>
+      </div>
+      <div class="container">
+        <!-- three glass discs, one per pillar, beside the heading -->
+        <div class="trio" aria-hidden="true">
+          <span class="trio__core"></span>
+          <span class="trio__slot trio__slot--1"><span class="trio__disc"></span></span>
+          <span class="trio__slot trio__slot--2"><span class="trio__disc"></span></span>
+          <span class="trio__slot trio__slot--3"><span class="trio__disc"></span></span>
+        </div>
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="ph.eyebrow">The Spectrum Philosophy</p>
+          <h2 class="section-head__title">
+            <span data-i18n="ph.title.a">Three aspects of</span><br><span data-i18n="ph.title.b">a woman's life,</span> <span class="u-serif-italic u-gradient" data-i18n="ph.title.c">in harmony.</span>
+          </h2>
+          <p class="section-head__sub" data-cms="ph.sub">
+            We believe that when a woman is given the right care and education,
+            she emerges healthier, happier and more beautiful — at any age.
+          </p>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--flame" aria-hidden="true"></div>
+            <span class="pillar__index">01</span>
+            <!-- each icon is split into parts so js/main.js can draw and move them -->
+            <div class="pillar__icon" data-icon="fitness" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <g class="ico__bell">
+                  <path class="ico__draw" d="M10 16h12"/>
+                  <path class="ico__draw" d="M10 9v14"/>
+                  <path class="ico__draw" d="M22 9v14"/>
+                  <path class="ico__draw ico__plate ico__plate--a" d="M6 12v8"/>
+                  <path class="ico__draw ico__plate ico__plate--b" d="M26 12v8"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ph.p1Title">Fitness</h3>
+            <p class="pillar__text" data-cms="ph.p1Text">
+              Personal training, group exercise and semi-private sessions across
+              15+ disciplines — from Spinning® and Pilates to Antigravity® and boxing.
+            </p>
+            <a class="pillar__link" href="#programs"><span data-i18n="ph.link1">Explore training</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--crimson" aria-hidden="true"></div>
+            <span class="pillar__index">02</span>
+            <div class="pillar__icon" data-icon="nutrition" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ico__draw ico__fruit" d="M16 27c-6-3.5-10-7.5-10-12.5C6 10 9 7 12.5 7c1.7 0 3 .7 3.5 1.5C16.5 7.7 17.8 7 19.5 7 23 7 26 10 26 14.5c0 5-4 9-10 12.5Z"/>
+                <g class="ico__top">
+                  <path class="ico__draw" d="M16 8.5V5.2"/>
+                  <path class="ico__draw ico__leaf" d="M16 5.2c0-1.5 1.2-2.7 3-2.7 0 1.8-1.2 2.7-3 2.7Z"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ph.p2Title">Nutrition</h3>
+            <p class="pillar__text" data-cms="ph.p2Text">
+              Guidance that nourishes from within — education, habit design and
+              personal care plans built around your goals and your life.
+            </p>
+            <a class="pillar__link" href="#programs"><span data-i18n="ph.link2">Learn with us</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--amber" aria-hidden="true"></div>
+            <span class="pillar__index">03</span>
+            <div class="pillar__icon" data-icon="beauty" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ico__draw ico__star" d="M16 4l2.4 6.1 6.6.4-5.1 4.2 1.7 6.4L16 17.5l-5.6 3.6 1.7-6.4-5.1-4.2 6.6-.4Z"/>
+                <path class="ico__draw" d="M16 24v4"/>
+                <path class="ico__draw" d="M12 27h8"/>
+                <path class="ico__spark" d="M25.5 2.6v3M24 4.1h3"/>
+                <path class="ico__spark" d="M5.6 15.4v2.4M4.4 16.6h2.4"/>
+              </svg>
+            </div>
+            <h3 class="pillar__title" data-cms="ph.p3Title">Beauty</h3>
+            <p class="pillar__text" data-cms="ph.p3Text">
+              Confidence, self-esteem and radiance — because well-being is as much
+              about how you feel as how you move.
+            </p>
+            <a class="pillar__link" href="#locations"><span data-i18n="ph.link3">Visit Spectrum</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ STATS ══════════ -->
+    <section class="stats" aria-label="Spectrum in numbers" data-i18n-aria="a11y.stats">
+      <div class="container stats__grid">
+        <div class="stat" data-reveal-child>
+          <span class="stat__value"><span data-counter="25" data-cms-counter="st.v1">0</span><span class="stat__plus">+</span></span>
+          <span class="stat__label" data-cms="st.l1">Years of expertise</span>
+        </div>
+        <div class="stat" data-reveal-child>
+          <span class="stat__value"><span data-counter="9" data-cms-counter="st.v2">0</span></span>
+          <span class="stat__label" data-cms="st.l2">Expert coaches</span>
+        </div>
+        <div class="stat" data-reveal-child>
+          <span class="stat__value"><span data-counter="15" data-cms-counter="st.v3">0</span><span class="stat__plus">+</span></span>
+          <span class="stat__label" data-cms="st.l3">Disciplines</span>
+        </div>
+        <div class="stat" data-reveal-child>
+          <span class="stat__value"><span data-counter="2" data-cms-counter="st.v4">0</span></span>
+          <span class="stat__label" data-cms="st.l4">Riyadh locations</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PROGRAMS ══════════ -->
+    <section class="programs" id="programs">
+      <div class="container">
+        <header class="section-head section-head--light" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="pr.eyebrow">Programs</p>
+          <h2 class="section-head__title">
+            <span data-i18n="pr.title.a">Curated for</span> <span class="u-serif-italic u-gradient" data-i18n="pr.title.b">every woman.</span>
+          </h2>
+        </header>
+
+        <div class="bento">
+          <a href="programs/personal-training.html" class="card card--tall" data-reveal-child data-i18n-href="href.pt">
+            <div class="card__bg card__bg--1" aria-hidden="true"></div>
+            <span class="card__num">01</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="pr.t1">Personal Training</h3>
+              <p class="card__text" data-cms="pr.x1">One-to-one coaching sculpted around your body, your pace and your ambition.</p>
+              <span class="card__cta"><span data-i18n="pr.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="programs/group-exercise.html" class="card" data-reveal-child data-i18n-href="href.group">
+            <div class="card__bg card__bg--2" aria-hidden="true"></div>
+            <span class="card__num">02</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="pr.t2">Group Exercise</h3>
+              <p class="card__text" data-cms="pr.x2">Energy that multiplies — Spinning®, Zumba®, boxing, yoga and more.</p>
+              <span class="card__cta"><span data-i18n="pr.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="programs/semi-private.html" class="card" data-reveal-child data-i18n-href="href.semi">
+            <div class="card__bg card__bg--3" aria-hidden="true"></div>
+            <span class="card__num">03</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="pr.t3">Semi-Private</h3>
+              <p class="card__text" data-cms="pr.x3">Intimate sessions for two to four — personal attention, shared momentum.</p>
+              <span class="card__cta"><span data-i18n="pr.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <!-- the content keys and backgrounds below skip 4: it belonged to a program that was removed -->
+          <a href="programs/starz.html" class="card" data-reveal-child data-i18n-href="href.stars">
+            <div class="card__bg card__bg--5" aria-hidden="true"></div>
+            <span class="card__num">04</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="pr.t5">Starz</h3>
+              <p class="card__text" data-cms="pr.x5">Where girls shine — movement, confidence and joy for the youngest members.</p>
+              <span class="card__cta"><span data-i18n="pr.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="programs/retreat.html" class="card card--fill" data-reveal-child data-i18n-href="href.retreat">
+            <div class="card__bg card__bg--6" aria-hidden="true"></div>
+            <span class="card__num">05</span>
+            <div class="card__body">
+              <h3 class="card__title" data-cms="pr.t6">Retreat</h3>
+              <p class="card__text" data-cms="pr.x6">Step away from the everyday. Restore, reconnect and return radiant.</p>
+              <span class="card__cta"><span data-i18n="pr.discover">Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CLASSES TICKER ══════════ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" data-marquee-reverse>
+        <div class="ticker__group">
+          <span data-i18n="tk.spinning">Spinning®</span><i></i><span data-i18n="tk.peak">Peak Pilates®</span><i></i><span data-i18n="tk.antigravity">Antigravity®</span><i></i>
+          <span data-i18n="tk.aerial">Aerial Yoga</span><i></i><span data-i18n="tk.boxing">Boxing</span><i></i><span data-i18n="tk.zumba">Zumba®</span><i></i>
+          <span>4D Pro®</span><i></i><span>HIIT</span><i></i><span data-i18n="tk.piloxing">Piloxing</span><i></i><span data-i18n="tk.pump">Body Pump</span><i></i>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+          <span data-i18n="tk.spinning">Spinning®</span><i></i><span data-i18n="tk.peak">Peak Pilates®</span><i></i><span data-i18n="tk.antigravity">Antigravity®</span><i></i>
+          <span data-i18n="tk.aerial">Aerial Yoga</span><i></i><span data-i18n="tk.boxing">Boxing</span><i></i><span data-i18n="tk.zumba">Zumba®</span><i></i>
+          <span>4D Pro®</span><i></i><span>HIIT</span><i></i><span data-i18n="tk.piloxing">Piloxing</span><i></i><span data-i18n="tk.pump">Body Pump</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ COACHES (pinned horizontal) ══════════ -->
+    <section class="coaches" id="coaches">
+      <div class="coaches__pin" id="coachesPin">
+        <header class="coaches__head container">
+          <p class="section-head__eyebrow" data-i18n="co.eyebrow">Coached by the finest</p>
+          <h2 class="section-head__title">
+            <span data-i18n="co.title.a">Meet our</span> <span class="u-serif-italic u-gradient" data-i18n="co.title.b">specialists.</span>
+          </h2>
+        </header>
+        <div class="coaches__track" id="coachesTrack">
+          <!-- The lead coach. Her card opens on hover or click (js/main.js) to show the
+               panel beside it; the photo is a placeholder until one is uploaded in the CMS. -->
+          <article class="coach coach--lead" id="coachLead">
+            <div class="coach__main">
+              <div class="coach__photo coach__photo--a">
+                <span class="coach__initial" aria-hidden="true">T</span>
+                <img class="coach__img" data-cms-photo="co.i1" alt="" hidden>
+                <span class="coach__tag" data-i18n="ld.eyebrow">Lead Instructor</span>
+                <button class="coach__toggle" type="button" aria-expanded="false" aria-controls="coachLeadMore" aria-label="More about our lead instructor" data-i18n-aria="ld.more">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
+                </button>
+              </div>
+              <div class="coach__body">
+                <h3 class="coach__name" data-cms="co.n1">Tracy</h3>
+                <p class="coach__role" data-cms="co.r1">Peak Pilates® Master Instructor</p>
+                <p class="coach__bio" data-cms="co.b1">A pioneer of women's fitness in KSA with 25+ years of experience. Master Instructor in Spinning®, Peak Pilates® and Antigravity®.</p>
+              </div>
+            </div>
+            <div class="coach__more" id="coachLeadMore">
+              <div class="coach__more-inner">
+                <p class="coach__kicker" data-i18n="ld.master">Master Instructor in</p>
+                <div class="coach__peak">
+                  <span class="coach__seal" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path pathLength="1" d="M16 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/>
+                      <path pathLength="1" d="M12.4 13.2l2.5 2.5 4.8-5"/>
+                      <path pathLength="1" d="M11.2 19.6 9.5 28l6.5-3.4 6.5 3.4-1.7-8.4"/>
+                    </svg>
+                  </span>
+                  <span class="coach__peak-name" data-i18n="tk.peak">Peak Pilates®</span>
+                </div>
+                <div class="coach__also">
+                  <span class="coach__pill" data-i18n="tk.spinning">Spinning®</span>
+                  <span class="coach__pill" data-i18n="tk.antigravity">Antigravity®</span>
+                </div>
+                <p class="coach__stat">
+                  <span class="coach__num"><span data-lead-count data-cms-number="ld.years">25</span>+</span>
+                  <span class="coach__label" data-i18n="ld.years">Years of experience</span>
+                </p>
+                <a class="coach__link" href="#schedule"><span data-i18n="pg.schedule">See the schedule</span> <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--b">
+              <span class="coach__initial" aria-hidden="true">A</span>
+              <img class="coach__img" data-cms-photo="co.i2" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n2">Anna</h3>
+              <p class="coach__role" data-cms="co.r2">Rhythmic Gymnastics · Pilates</p>
+              <p class="coach__bio" data-cms="co.b2">Classical dance and choreography trainer. Pilates Mat I–III, Reformer, Suspension Training and 4D Pro® instructor.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--c">
+              <span class="coach__initial" aria-hidden="true">H</span>
+              <img class="coach__img" data-cms-photo="co.i3" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n3">Hiba</h3>
+              <p class="coach__role" data-cms="co.r3">Group Fitness Specialist</p>
+              <p class="coach__bio" data-cms="co.b3">canfitpro certified. Spinning, Boxercise, Body Pump, Body Combat, Grit, Zumba®, Piloxing, YogaFit and 4D Pro®.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--d">
+              <span class="coach__initial" aria-hidden="true">J</span>
+              <img class="coach__img" data-cms-photo="co.i4" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n4">Jojo</h3>
+              <p class="coach__role" data-cms="co.r4">Boxing · Aerobics</p>
+              <p class="coach__bio" data-cms="co.b4">A decade in health and wellness, from kids to seniors. Certified Pilates, YogaFit, Spinning, Antigravity® and 4D Pro®.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--e">
+              <span class="coach__initial" aria-hidden="true">M</span>
+              <img class="coach__img" data-cms-photo="co.i5" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n5">Manal</h3>
+              <p class="coach__role" data-cms="co.r5">Physical Therapist · Spinning® L3</p>
+              <p class="coach__bio" data-cms="co.b5">Upbeat, rhythmic rides full of power and energy. Certified Fitness Instructor Specialist, 4D PRO® and Peak Pilates® Mat.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--f">
+              <span class="coach__initial" aria-hidden="true">K</span>
+              <img class="coach__img" data-cms-photo="co.i6" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n6">Katrina</h3>
+              <p class="coach__role" data-cms="co.r6">Zumba® · Aerial Specialist</p>
+              <p class="coach__bio" data-cms="co.b6">Zumba® family, Spinning, Queenax, 4D Pro®, Antigravity® Fun &amp; Kids, Aerial Yoga, HIIT, kickboxing and bootcamp.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--g">
+              <span class="coach__initial" aria-hidden="true">M</span>
+              <img class="coach__img" data-cms-photo="co.i7" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n7">Maha</h3>
+              <p class="coach__role" data-cms="co.r7">Spinning · Pilates · Antigravity®</p>
+              <p class="coach__bio" data-cms="co.b7">15 years of fitness training. Her mission: motivating women toward a healthy, balanced life through movement.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--h">
+              <span class="coach__initial" aria-hidden="true">M</span>
+              <img class="coach__img" data-cms-photo="co.i8" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n8">Marie</h3>
+              <p class="coach__role" data-cms="co.r8">Fitness Instructor · PT</p>
+              <p class="coach__bio" data-cms="co.b8">Teaching with passion — motivating members on how important it is to get fit, and stay fit.</p>
+            </div>
+          </article>
+          <article class="coach">
+            <div class="coach__photo coach__photo--i">
+              <span class="coach__initial" aria-hidden="true">M</span>
+              <img class="coach__img" data-cms-photo="co.i9" alt="" hidden>
+            </div>
+            <div class="coach__body">
+              <h3 class="coach__name" data-cms="co.n9">Mona</h3>
+              <p class="coach__role" data-cms="co.r9">Strength · Conditioning</p>
+              <p class="coach__bio" data-cms="co.b9">Full-body toning, agility and sports conditioning. canfitpro FIS &amp; PT, Zumba® certified ZIN member.</p>
+            </div>
+          </article>
+        <div class="coaches__progress" aria-hidden="true"><span id="coachesBar"></span></div>
+      </div>
+    </section>
+
+    <!-- ══════════ WEEKLY SCHEDULE ══════════
+         The classes are saved in the admin (Schedule) and drawn by js/schedule.js:
+         branch switch, day strip, then the classes for that branch and day.
+         The button goes to the booking link set in the admin (Content → Schedule
+         section & booking link); until one is set it goes to the Contact page. -->
+    <section class="sched has-halo" id="schedule">
+      <div class="halo" aria-hidden="true">
+        <span class="halo__orb halo__orb--a"></span>
+        <span class="halo__orb halo__orb--b"></span>
+        <span class="halo__orb halo__orb--c"></span>
+        <span class="halo__orb halo__orb--d"></span>
+      </div>
+      <div class="container" data-schedule>
+        <div class="sched__top" data-reveal>
+          <header class="section-head">
+            <p class="section-head__eyebrow" data-i18n="sd.eyebrow">Weekly Schedule</p>
+            <h2 class="section-head__title">
+              <span data-i18n="sd.title.a">Your week,</span> <span class="u-serif-italic u-gradient" data-i18n="sd.title.b">in motion.</span>
+            </h2>
+            <p class="section-head__sub" data-cms="sd.sub">Choose your branch and your day to see what's on.</p>
+          </header>
+          <div class="sched__tabs sched__branches" role="group" aria-label="Branch" data-i18n-aria="sd.branch"></div>
+        </div>
+        <div class="sched__tabs sched__days" role="group" aria-label="Day of the week" data-i18n-aria="sd.day" data-reveal></div>
+        <div class="sched__list" aria-live="polite"></div>
+        <div class="sched__cta" data-reveal>
+          <a href="contact.html" class="btn btn--gradient btn--large" data-magnetic data-book>
+            <span class="btn__label" data-cms="sd.cta">Book Your Class</span>
+            <svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LOCATIONS ══════════ -->
+    <section class="locations" id="locations">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow" data-i18n="lo.eyebrow">Visit Us</p>
+          <h2 class="section-head__title">
+            <span data-i18n="lo.title.a">Our sanctuaries in</span> <span class="u-serif-italic u-gradient" data-i18n="lo.title.b">Riyadh &amp; Khobar.</span>
+          </h2>
+        </header>
+
+        <div class="locations__grid">
+          <article class="location" data-reveal-child>
+            <div class="location__map" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">Spectrum</span> <span class="u-serif-italic" data-i18n="lo.qurtoba">Qurtoba</span></h3>
+              <p class="location__addr" data-cms="lo.a1">Said Ibn Zayd Rd, Riyadh 13244</p>
+              <a class="location__tel" href="tel:+966537222873" dir="ltr" data-cms-tel="lo.t1">+966 53 722 2873</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/RqPsWF9YAaM5PVRx8" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="location" data-reveal-child>
+            <div class="location__map location__map--alt" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">Spectrum</span> <span class="u-serif-italic" data-i18n="lo.olaya">Olaya</span></h3>
+              <p class="location__addr" data-cms="lo.a2">Behind Jarir Bookstore, Olaya Street, Riyadh</p>
+              <a class="location__tel" href="tel:+966546831128" dir="ltr" data-cms-tel="lo.t2">+966 54 683 1128</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/qXNEtzohy7vh8PQJ8" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="location" data-reveal-child>
+            <div class="location__map location__map--coast" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <h3 class="location__name"><span data-i18n="lo.brand">Spectrum</span> <span class="u-serif-italic" data-i18n="lo.khobar">Khobar</span></h3>
+              <p class="location__addr" data-cms="lo.a3">7484 Imam Ahmad bin Hambal St, Qurtoba, Al Khobar 34235</p>
+              <a class="location__tel" href="tel:+966552661480" dir="ltr" data-cms-tel="lo.t3">+966 55 266 1480</a>
+              <a class="location__dir" href="https://maps.app.goo.gl/AyDvfa4We75GjqgG9" target="_blank" rel="noopener"><span data-i18n="lo.directions">Get directions</span><span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="location location--soon" data-reveal-child>
+            <div class="location__map location__map--soon" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <span class="location__badge" data-i18n="lo.soon">Coming soon</span>
+              <h3 class="location__name"><span data-i18n="lo.brand">Spectrum</span> <span class="u-serif-italic" data-i18n="lo.malqa">Al Malqa</span></h3>
+              <p class="location__addr" data-cms="lo.a4">Al Malqa, Riyadh</p>
+            </div>
+          </article>
+
+          <article class="location location--soon" data-reveal-child>
+            <div class="location__map location__map--soon" aria-hidden="true">
+              <span class="location__pin"></span>
+            </div>
+            <div class="location__body">
+              <span class="location__badge" data-i18n="lo.soon">Coming soon</span>
+              <h3 class="location__name"><span data-i18n="lo.brand">Spectrum</span> <span class="u-serif-italic" data-i18n="lo.ahsa">Al-Ahsa</span></h3>
+              <p class="location__addr" data-cms="lo.a5">Al-Ahsa, Eastern Province</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="hours" data-reveal>
+          <div class="hours__item">
+            <span class="hours__days" data-cms="hr.d1">Sunday — Thursday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t1">9:00 AM — 9:00 PM</span>
+          </div>
+          <div class="hours__item">
+            <span class="hours__days" data-cms="hr.d2">Saturday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t2">9:00 AM — 2:00 PM</span>
+          </div>
+          <div class="hours__item hours__item--closed">
+            <span class="hours__days" data-cms="hr.d3">Friday</span>
+            <span class="hours__dots" aria-hidden="true"></span>
+            <span class="hours__time" data-cms="hr.t3">Closed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!--@footer-->
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__watermark" aria-hidden="true">Spectrum</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logochip">
+          <img src="../assets/logo.svg" alt="VOG Coiffure &amp; Spectrum" data-i18n-alt="a11y.logo">
+        </span>
+        <p class="footer__mission" data-cms="ft.mission">
+          A women &amp; girls wellness center in Saudi Arabia, devoted to
+          fitness, nutrition and beauty.
+        </p>
+        <a class="footer__ig" href="https://www.instagram.com/spectrum4women" target="_blank" rel="noopener" data-magnetic data-cms-href="ft.igUrl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr" data-cms="ft.igHandle">@spectrum4women</span>
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Footer — Explore" data-i18n-aria="a11y.footExplore">
+        <h4 data-i18n="ft.explore">Explore</h4>
+        <a href="#philosophy" data-i18n="nav.philosophy">Philosophy</a>
+        <a href="#programs" data-i18n="nav.programs">Programs</a>
+        <a href="#coaches" data-i18n="nav.coaches">Coaches</a>
+        <a href="#schedule" data-i18n="nav.schedule">Schedule</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer — Visit" data-i18n-aria="a11y.footVisit">
+        <h4 data-i18n="ft.visit">Visit</h4>
+        <a href="#locations" data-i18n="lo.qurtoba">Qurtoba</a>
+        <a href="#locations" data-i18n="lo.olaya">Olaya</a>
+        <a href="#locations" data-i18n="lo.khobar">Khobar</a>
+        <a href="#locations" data-i18n="ft.malqa">Al Malqa — soon</a>
+        <a href="#locations" data-i18n="ft.ahsa">Al-Ahsa — soon</a>
+        <a href="contact.html" data-i18n="ft.contact" data-i18n-href="href.contact">Contact</a>
+      </nav>
+      <div class="footer__col">
+        <h4 data-i18n="ft.hours">Hours</h4>
+        <p data-i18n="ft.h1">Sun – Thu · 9 AM – 9 PM</p>
+        <p data-i18n="ft.h2">Sat · 9 AM – 2 PM</p>
+        <p class="footer__muted" data-i18n="ft.h3">Fri · Closed</p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p data-i18n="ft.copy">© 2026 Spectrum Wellness Center. All rights reserved.</p>
+      <p class="footer__muted" data-i18n="ft.place">Riyadh &amp; Khobar, Saudi Arabia</p>
+    </div>
+  </footer>
+  <!--/@footer-->
+
+  <!--@scripts-->
+  <script>window.__I18N__ = {"meta.title":"سبكتروم — مركز العافية النسائي · الرياض والخبر","meta.description":"وجهة العافية الأولى في المملكة العربية السعودية للنساء والفتيات — تجمع اللياقة والتغذية والجمال. فروعنا في الرياض والخبر.","a11y.home":"سبكتروم — الصفحة الرئيسية","a11y.logo":"شعار VOG Coiffure وسبكتروم","a11y.spectrum":"سبكتروم","a11y.navPrimary":"التنقل الرئيسي","a11y.navMobile":"قائمة الجوال","a11y.menu":"فتح القائمة","a11y.deck":"الحياة في سبكتروم — صور متبدّلة. اضغطي Enter للتبديل.","a11y.shuffle":"تبديل الصور","a11y.wellness":"عافية تفاعلية","a11y.stats":"سبكتروم بالأرقام","a11y.footExplore":"التذييل — استكشفي","a11y.footVisit":"التذييل — زورينا","nav.philosophy":"فلسفتنا","nav.programs":"البرامج","nav.coaches":"المدربات","nav.schedule":"الجدول","nav.locations":"الفروع","nav.join":"احجزي الآن","bk.eyebrow":"الحجز عبر واتساب","bk.title":"اختاري فرعكِ","bk.sub":"اختاري الفرع وسنفتح لكِ محادثة واتساب مع فريقه.","bk.chat":"محادثة","bk.close":"إغلاق","bk.msg":"مرحباً سبكتروم، أودّ حجز حصة في فرع {branch}.","nav.switch":"English","mmenu.foot":"الرياض · الخبر","deck.alt1":"تدريب في سبكتروم","deck.alt2":"حصة تدريبية في سبكتروم","deck.alt3":"داخل استوديو سبكتروم","deck.alt4":"مركز سبكتروم للعافية","deck.shuffle":"تبديل","hero.scroll":"مرّري","hero.sub.em":"اللياقة|التغذية|الجمال","breath.eyebrow":"خذي لحظة","breath.title.a":"تنفّسي","breath.title.b":"بوعي.","breath.ready":"مستعدة؟","breath.begin":"ابدئي التنفّس","breath.pause":"إيقاف مؤقت","breath.inhale":"شهيق…","breath.hold":"احبسي النَّفَس…","breath.exhale":"زفير…","bmi.eyebrow":"اعرفي نقطة انطلاقكِ","bmi.title.a":"فحص","bmi.title.b":"العافية.","bmi.height":"الطول","bmi.weight":"الوزن","bmi.cm":"سم","bmi.kg":"كجم","bmi.under":"نقص في الوزن","bmi.healthy":"وزن صحي","bmi.over":"زيادة في الوزن","bmi.obese":"سمنة","bmi.note":"مؤشر استرشادي لطيف وليس تشخيصاً — مدرباتنا ينظرن إلى الصورة كاملة.","mq.fitness":"اللياقة","mq.nutrition":"التغذية","mq.beauty":"الجمال","ph.eyebrow":"فلسفة سبكتروم","ph.title.a":"ثلاثة جوانب من","ph.title.b":"حياة المرأة،","ph.title.c":"في انسجام.","ph.link1":"اكتشفي التدريب","ph.link2":"تعلّمي معنا","ph.link3":"زوري سبكتروم","pr.eyebrow":"البرامج","pr.title.a":"مصمّمة","pr.title.b":"لكل امرأة.","pr.discover":"اكتشفي","tk.spinning":"سبيننغ®","tk.peak":"بيك بيلاتس®","tk.antigravity":"أنتي جرافيتي®","tk.aerial":"يوغا هوائية","tk.boxing":"ملاكمة","tk.zumba":"زومبا®","tk.piloxing":"بيلوكسينغ","tk.pump":"بودي بمب","ld.eyebrow":"قائدة الفريق","ld.master":"كبيرة مدربات في","ld.more":"المزيد عن قائدة الفريق","ld.years":"عاماً من الخبرة","co.eyebrow":"تدريب على يد النخبة","co.title.a":"تعرّفي على","co.title.b":"أخصائياتنا.","sd.eyebrow":"الجدول الأسبوعي","sd.title.a":"أسبوعكِ","sd.title.b":"في حركة.","sd.branch":"الفرع","sd.day":"يوم الأسبوع","sd.d0":"الأحد","sd.d1":"الاثنين","sd.d2":"الثلاثاء","sd.d3":"الأربعاء","sd.d4":"الخميس","sd.d5":"الجمعة","sd.d6":"السبت","sd.am":"ص","sd.pm":"م","sd.one":"حصة واحدة","sd.many":"{n} حصص","sd.closed":"—","sd.today":"اليوم","sd.now":"الآن","sd.next":"التالية","sd.with":"مع {coach}","sd.min":"{n} دقيقة","sd.none":"لا توجد حصص في هذا اليوم.","sd.soon":"سيُنشر الجدول هنا قريباً.","lo.eyebrow":"زورينا","lo.title.a":"واحاتنا في","lo.title.b":"الرياض والخبر.","lo.brand":"سبكتروم","lo.qurtoba":"قرطبة","lo.olaya":"العليا","lo.khobar":"الخبر","lo.malqa":"الملقا","lo.ahsa":"الأحساء","lo.soon":"قريباً","lo.directions":"الاتجاهات","ft.explore":"استكشفي","ft.visit":"زورينا","ft.contact":"اتصلي بنا","ft.hours":"ساعات العمل","ft.h1":"الأحد – الخميس · 9 ص – 9 م","ft.h2":"السبت · 9 ص – 2 م","ft.h3":"الجمعة · مغلق","ft.copy":"© 2026 مركز سبكتروم للعافية. جميع الحقوق محفوظة.","ft.place":"الرياض والخبر، المملكة العربية السعودية","ft.malqa":"الملقا — قريباً","ft.ahsa":"الأحساء — قريباً","href.pt":"/ar/programs/personal-training","href.group":"/ar/programs/group-exercise","href.semi":"/ar/programs/semi-private","href.stars":"/ar/programs/starz","href.retreat":"/ar/programs/retreat","href.contact":"/ar/contact","site.name":"سبكتروم","pg.back":"جميع البرامج","pg.expect.eyebrow":"تجربتكِ معنا","pg.expect.a":"ماذا","pg.expect.b":"تتوقعين.","pg.about.eyebrow":"عن البرنامج","pg.enquire":"استفسري الآن","pg.schedule":"اطّلعي على الجدول","pg.cta.a":"مستعدة","pg.cta.b":"للبدء؟","pg.cta.sub":"تحدثي مع فريقنا — سنساعدكِ في اختيار البداية المناسبة.","pg.cta.call":"اتصلي بفرع {branch}","pg.more.eyebrow":"واصلي الاستكشاف","pg.more.a":"برامج","pg.more.b":"أخرى.","sc.hours.eyebrow":"ساعات العمل","ct.eyebrow":"تواصلي معنا","ct.title.a":"يسعدنا","ct.title.b":"تواصلكِ.","ct.form.title":"أرسلي لنا رسالة","ct.f.name":"الاسم","ct.f.phone":"رقم الجوال","ct.f.email":"البريد الإلكتروني (اختياري)","ct.f.branch":"الفرع المفضّل","ct.f.branchAny":"لا تفضيل","ct.f.interest":"مهتمة بـ","ct.f.general":"استفسار عام","ct.f.membership":"العضوية","ct.f.message":"رسالتكِ","ct.f.send":"إرسال الرسالة","ct.f.sending":"جارٍ الإرسال…","ct.f.ok":"شكراً لكِ — تم إرسال رسالتكِ. سيتواصل معكِ فريقنا قريباً.","ct.f.err":"عذراً، تعذّر إرسال الرسالة. يُرجى الاتصال بنا.","ct.f.busy":"وصلنا عدد كبير من الرسائل. يُرجى الاتصال بنا.","ct.f.invalid":"يُرجى مراجعة الحقول المظلّلة.","ct.f.privacy":"نستخدم بياناتكِ للرد على استفساركِ فقط.","ct.visit.eyebrow":"زورينا","ct.follow":"تابعينا على إنستغرام"}; window.__CMS__ = {"hero.eyebrow":"مركز العافية النسائي","hero.title1":"كوني نسختكِ","hero.title2":"الأكثر إشراقاً.","hero.sub":"وجهة العافية الأولى في المملكة العربية السعودية للنساء والفتيات — تجمع اللياقة والتغذية والجمال تحت سقف واحد مشرق.","hero.cta1":"ابدئي رحلتكِ","hero.cta2":"فلسفتنا","deck.img1":"../uploads/hero-1-coaching.jpg","deck.cap1":"قوة ورشاقة","deck.img2":"../uploads/hero-2-training.jpg","deck.cap2":"تمرّني بشغف","deck.img3":"../uploads/hero-3-studio.jpg","deck.cap3":"صالة سبكتروم","deck.img4":"../uploads/hero-4-center.jpg","deck.cap4":"حيث تتألق المرأة","ph.sub":"نؤمن بأن المرأة حين تنال الرعاية والمعرفة الصحيحة، تصبح أكثر صحة وسعادة وجمالاً — في كل عمر.","ph.p1Title":"اللياقة","ph.p1Text":"تدريب خاص وتمارين جماعية وحصص شبه خاصة في أكثر من 15 تخصصاً — من السبيننغ® والبيلاتس إلى الأنتي جرافيتي® والملاكمة.","ph.p2Title":"التغذية","ph.p2Text":"إرشاد يغذّيكِ من الداخل — توعية وبناء عادات وخطط رعاية شخصية مصمّمة حول أهدافكِ وحياتكِ.","ph.p3Title":"الجمال","ph.p3Text":"ثقة وتقدير للذات وإشراق — فالعافية هي ما تشعرين به بقدر ما هي حركتكِ.","st.v1":"25","st.l1":"عاماً من الخبرة","st.v2":"9","st.l2":"مدربات خبيرات","st.v3":"15","st.l3":"تخصصاً رياضياً","st.v4":"3","st.l4":"فروعنا في المملكة","pr.t1":"تدريب خاص","pr.x1":"تدريب فردي مصمّم حول جسمكِ وإيقاعكِ وطموحكِ.","pr.t2":"تدريب المجموعات","pr.x2":"طاقة تتضاعف — سبيننغ®، زومبا®، ملاكمة، يوغا والمزيد.","pr.t3":"مجموعة خاصة","pr.x3":"حصص مصغّرة من مشتركتين إلى أربع — اهتمام شخصي وحماس مشترك.","pr.t5":"النجوم الصغار","pr.x5":"حيث تتألق الفتيات — حركة وثقة وبهجة لأصغر عضواتنا.","pr.t6":"ريتريت","pr.x6":"ابتعدي عن روتين الحياة اليومية. استعيدي نشاطكِ وتوازنكِ، وعودي أكثر إشراقاً.","co.n1":"تريسي","co.r1":"كبيرة مدربات بيك بيلاتس®","co.b1":"رائدة اللياقة النسائية في المملكة بخبرة تتجاوز 25 عاماً. كبيرة مدربات في السبيننغ® وبيك بيلاتس® والأنتي جرافيتي®.","co.n2":"آنا","co.r2":"الجمباز الإيقاعي · بيلاتس","co.b2":"مدربة رقص كلاسيكي وتصميم حركي. مدربة بيلاتس مات بمستوياته الثلاثة، ريفورمر، تدريب التعليق و 4D Pro®‎.","co.n3":"هبة","co.r3":"أخصائية اللياقة الجماعية","co.b3":"معتمدة من canfitpro. سبيننغ، بوكسرسايز، بودي بمب، بودي كومبات، جريت، زومبا®، بيلوكسينغ، يوغا فِت و 4D Pro®‎.","co.n4":"جوجو","co.r4":"ملاكمة · أيروبيكس","co.b4":"عقد من الخبرة في الصحة والعافية، من الأطفال إلى كبار السن. معتمدة في البيلاتس، يوغا فِت، سبيننغ، أنتي جرافيتي® و 4D Pro®‎.","co.n5":"منال","co.r5":"أخصائية علاج طبيعي · سبيننغ® المستوى 3","co.b5":"حصص دراجات إيقاعية مفعمة بالقوة والطاقة. أخصائية مدربة لياقة معتمدة، 4D Pro®‎ وبيك بيلاتس® مات.","co.n6":"كاترينا","co.r6":"زومبا® · أخصائية التمارين الهوائية","co.b6":"عائلة زومبا®، سبيننغ، كويناكس، 4D Pro®‎، أنتي جرافيتي® للمرح والأطفال، يوغا هوائية، HIIT، كيك بوكسينغ وبوت كامب.","co.n7":"مها","co.r7":"سبيننغ · بيلاتس · أنتي جرافيتي®","co.b7":"15 عاماً في تدريب اللياقة. رسالتها: تحفيز النساء نحو حياة صحية ومتوازنة عبر الحركة.","co.n8":"ماري","co.r8":"مدربة لياقة · مدربة شخصية","co.b8":"تدرّب بشغف — وتحفّز العضوات على إدراك أهمية بلوغ اللياقة والمحافظة عليها.","co.n9":"منى","co.r9":"القوة · اللياقة البدنية","co.b9":"شدّ كامل للجسم، رشاقة ولياقة رياضية. معتمدة من canfitpro كأخصائية مدربة لياقة ومدربة شخصية، وعضوة ZIN معتمدة في زومبا®.","lo.a1":"طريق سعيد بن زيد، الرياض 13244","lo.t1":"+966 53 722 2873","lo.a2":"خلف مكتبة جرير، شارع العليا، الرياض","lo.t2":"+966 54 683 1128","hr.d1":"الأحد — الخميس","hr.t1":"9:00 ص — 9:00 م","hr.d2":"السبت","hr.t2":"9:00 ص — 2:00 م","hr.d3":"الجمعة","hr.t3":"مغلق","ft.mission":"مركز عافية للنساء والفتيات في المملكة العربية السعودية، مكرّس للّياقة والتغذية والجمال.","ft.igHandle":"@spectrum4women","ft.igUrl":"https://www.instagram.com/spectrum4women","pp1.lead":"مدربة واحدة، وعميلة واحدة، وخطة واحدة. التدريب الخاص في سبكتروم مصمَّم لمن لديها هدف محدد — أو إصابة سابقة تودّ تجاوزها بعناية.","pp1.h1t":"مصمَّم حولكِ","pp1.h1x":"تصمّم مدربتكِ كل حصة وفق هدفكِ وجسمكِ وإيقاعكِ — وتعدّلها مع تقدّمكِ.","pp1.h2t":"تدريب مركَّز","pp1.h2x":"اهتمام كامل بوضعيتكِ وأسلوب أدائكِ، لتنتقلي إلى تمارين أكثر تقدماً بثقة.","pp1.h3t":"قوة تدوم","pp1.h3x":"تدريب يرتكز على القوة بتكرارات أقل، لنتائج تلمسينها في حياتكِ اليومية.","pp1.about":"التدريب الخاص هو أقصر طريق إلى نتيجة محددة. يناسب العضوات الراغبات في بناء قوة حقيقية، أو العودة إلى الحركة بعد إصابة، أو من يفضّلن التركيز الذي يمنحه التدريب الفردي. أخبرينا بما تودّين تحقيقه وسنختار لكِ المدربة المناسبة.","pp1.tags":"القوة، أسلوب الأداء، التدريب بعد الإصابة، تدريب فردي، تحديد الأهداف","pp2.lead":"أكثر من 20 حصة كل أسبوع، من الحصص عالية الشدة إلى تمارين إعادة التأهيل اللطيفة — بقيادة مدربات سبكتروم المعتمدات.","pp2.h1t":"خيار لكل يوم","pp2.h1x":"دراجة أو أوزان أو ملاكمة أو رقص أو تمدّد. اختاري الإيقاع الذي يناسب طاقتكِ اليوم.","pp2.h2t":"طاقة تشعرين بها","pp2.h2x":"موسيقى وحركة وقاعة مليئة بنساء يتقدّمن معاً.","pp2.h3t":"ضمن العضوية","pp2.h3x":"الحصص الجماعية مشمولة في عضويتكِ في سبكتروم.","pp2.about":"التمارين الجماعية هي نبض سبكتروم. يتنوع الجدول الأسبوعي بين حصص السبيننغ® والملاكمة والبيلاتس واليوغا والحصص الراقصة، فتجدين دائماً حصة تناسب مستواكِ ومزاجكِ. جديدة على إحدى الحصص؟ احضري قبل الموعد بدقائق وستساعدكِ المدربة على الاستعداد.","pp2.tags":"سبيننغ®، بيك بيلاتس®، أنتي جرافيتي®، يوغا هوائية، ملاكمة، زومبا®، 4D Pro®‎، بيلوكسينغ، HIIT، بودي بمب","pp3.lead":"مجموعات صغيرة من مشتركتين إلى أربع، للعضوات الراغبات في تدريب أقرب دون فقدان حماس التمرين الجماعي.","pp3.h1t":"اهتمام شخصي","pp3.h1x":"مع عدد قليل في القاعة، تستطيع مدربتكِ التصحيح والتعديل والتقدّم مع كل واحدة.","pp3.h2t":"حماس مشترك","pp3.h2x":"تمرّني مع صديقاتكِ أو تعرّفي على صديقات جديدات — فالمجموعة تدفعكِ للاستمرار.","pp3.h3t":"للعضوات","pp3.h3x":"الحصص شبه الخاصة متاحة لعضوات سبكتروم برسوم إضافية بسيطة.","pp3.about":"التدريب شبه الخاص يقع بين الحصة الجماعية والتدريب الخاص. تحصلين على برنامج واضح التدرّج ومدربة تعرف اسمكِ وأهدافكِ، وتتشاركين الحصة — والحماس — مع مجموعة صغيرة. اسألي فريقنا عن الحصص شبه الخاصة المتاحة هذا الشهر.","pp3.tags":"مجموعات صغيرة، أسلوب الأداء، تدرّج، للعضوات","pp5.lead":"برنامج حركي للفتيات من عمر 6 إلى 16 عاماً — يبني الثقة والقوام السليم والبهجة في أجواء آمنة وحاضنة.","pp5.h1t":"طرق عديدة للحركة","pp5.h1x":"باليه، هيب هوب، زومبا®، أنتي جرافيتي® وكاراتيه، على يد مدربات مؤهلات.","pp5.h2t":"الثقة أولاً","pp5.h2x":"كل حصة مصمّمة لبناء تقدير الذات بقدر ما تبني المهارة.","pp5.h3t":"مسرح خاص بهنّ","pp5.h3x":"عرض سنوي يتيح للأهل والأصدقاء مشاهدة الفتيات وهنّ يقدّمن عروضهن.","pp5.about":"يمنح برنامج النجوم الصغار الفتيات مكاناً خاصاً بهنّ خارج المدرسة. تجمع الحصص بين التأسيس الكلاسيكي والقوام السليم ومتعة الرقص والفنون القتالية، في بيئة داعمة وآمنة. تكوّن الفتيات صداقات، ويكتشفن قدرات أجسامهن، وتنمو ثقتهن مع كل خطوة.","pp5.tags":"من 6 إلى 16 عاماً، باليه، هيب هوب، زومبا®، أنتي جرافيتي®، كاراتيه","pp6.lead":"ابتعدي عن روتين الحياة اليومية. يجمع الريتريت علاجات للوجه والجسم يقدّمها فريق مدرَّب باحتراف.","pp6.h1t":"علاجات الوجه","pp6.h1x":"عناية تعيد النضارة وتمنح بشرتكِ إحساساً بالتجدّد.","pp6.h2t":"علاجات الجسم","pp6.h2x":"استرخي وتخلّصي من التوتر وأعيدي التواصل مع جسمكِ.","pp6.h3t":"إزالة الشعر","pp6.h3x":"جلسات احترافية ومريحة على يد فريق متمرّس.","pp6.about":"الريتريت هو الجانب الهادئ من سبكتروم — مكان للعناية بالعقل والجسم والروح. تستعين أخصائياتنا بتقنيات من مختلف أنحاء العالم لتقديم تجربة تجدّد نشاطكِ بقدر ما تدلّلكِ. تواصلي معنا للاستفسار عن العلاجات والمواعيد المتاحة.","pp6.tags":"علاجات الوجه، علاجات الجسم، إزالة الشعر، استرخاء","ct.lead":"لديكِ سؤال عن العضوية أو الحصص أو التدريب؟ أرسلي لنا رسالة أو اتصلي بأقرب فرع — يسعدنا تواصلكِ.","hero.cities":"الرياض، الخبر","lo.a3":"7484 شارع الإمام أحمد بن حنبل، قرطبة، الخبر 34235","lo.t3":"+966 55 266 1480","lo.a4":"حي الملقا، الرياض","ld.years":"25","co.i1":"","co.i2":"","co.i3":"","co.i4":"","co.i5":"","co.i6":"","co.i7":"","co.i8":"","co.i9":"","lo.a5":"الأحساء، المنطقة الشرقية","bk.url":"","sd.sub":"اختاري فرعكِ ويومكِ لتعرفي الحصص المتاحة.","sd.cta":"احجزي حصتكِ"}; window.__SCHEDULE__ = {"classes":[{"branch":"qurtoba","day":0,"start":"09:00","end":"10:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"qurtoba","day":0,"start":"10:30","end":"11:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Tracy","coachAr":"تريسي"},{"branch":"qurtoba","day":0,"start":"17:00","end":"17:45","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"qurtoba","day":0,"start":"18:00","end":"19:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"qurtoba","day":0,"start":"19:30","end":"20:30","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"qurtoba","day":1,"start":"09:30","end":"10:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"qurtoba","day":1,"start":"11:00","end":"12:00","name":"Aerial Yoga","nameAr":"يوغا هوائية","coach":"Katrina","coachAr":"كاترينا"},{"branch":"qurtoba","day":1,"start":"17:30","end":"18:30","name":"Body Pump","nameAr":"بودي بمب","coach":"Hiba","coachAr":"هبة"},{"branch":"qurtoba","day":1,"start":"19:00","end":"20:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"},{"branch":"qurtoba","day":2,"start":"09:00","end":"10:00","name":"Antigravity®","nameAr":"أنتي جرافيتي®","coach":"Maha","coachAr":"مها"},{"branch":"qurtoba","day":2,"start":"10:30","end":"11:15","name":"4D Pro®","nameAr":"4D Pro®","coach":"Anna","coachAr":"آنا"},{"branch":"qurtoba","day":2,"start":"17:00","end":"18:00","name":"Piloxing","nameAr":"بيلوكسينغ","coach":"Hiba","coachAr":"هبة"},{"branch":"qurtoba","day":2,"start":"18:30","end":"19:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"qurtoba","day":2,"start":"20:00","end":"20:45","name":"HIIT","nameAr":"HIIT","coach":"Marie","coachAr":"ماري"},{"branch":"qurtoba","day":3,"start":"09:00","end":"10:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"qurtoba","day":3,"start":"10:30","end":"11:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Tracy","coachAr":"تريسي"},{"branch":"qurtoba","day":3,"start":"17:00","end":"17:45","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"qurtoba","day":3,"start":"18:00","end":"19:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"qurtoba","day":3,"start":"19:30","end":"20:30","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"qurtoba","day":4,"start":"09:30","end":"10:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"qurtoba","day":4,"start":"11:00","end":"12:00","name":"Aerial Yoga","nameAr":"يوغا هوائية","coach":"Katrina","coachAr":"كاترينا"},{"branch":"qurtoba","day":4,"start":"17:30","end":"18:30","name":"Body Pump","nameAr":"بودي بمب","coach":"Hiba","coachAr":"هبة"},{"branch":"qurtoba","day":4,"start":"19:00","end":"20:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"},{"branch":"qurtoba","day":6,"start":"09:00","end":"10:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"qurtoba","day":6,"start":"10:30","end":"11:30","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"qurtoba","day":6,"start":"12:00","end":"13:00","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Tracy","coachAr":"تريسي"},{"branch":"olaya","day":0,"start":"09:00","end":"10:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"olaya","day":0,"start":"10:30","end":"11:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"},{"branch":"olaya","day":0,"start":"17:30","end":"18:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"olaya","day":0,"start":"19:00","end":"20:00","name":"Body Pump","nameAr":"بودي بمب","coach":"Hiba","coachAr":"هبة"},{"branch":"olaya","day":1,"start":"09:30","end":"10:15","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"olaya","day":1,"start":"11:00","end":"12:00","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Tracy","coachAr":"تريسي"},{"branch":"olaya","day":1,"start":"17:00","end":"18:00","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"olaya","day":1,"start":"18:30","end":"19:30","name":"Antigravity®","nameAr":"أنتي جرافيتي®","coach":"Maha","coachAr":"مها"},{"branch":"olaya","day":1,"start":"20:00","end":"20:45","name":"4D Pro®","nameAr":"4D Pro®","coach":"Marie","coachAr":"ماري"},{"branch":"olaya","day":2,"start":"09:00","end":"10:00","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"olaya","day":2,"start":"10:30","end":"11:30","name":"Aerial Yoga","nameAr":"يوغا هوائية","coach":"Katrina","coachAr":"كاترينا"},{"branch":"olaya","day":2,"start":"18:00","end":"19:00","name":"Piloxing","nameAr":"بيلوكسينغ","coach":"Hiba","coachAr":"هبة"},{"branch":"olaya","day":2,"start":"19:30","end":"20:30","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"olaya","day":3,"start":"09:00","end":"10:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"olaya","day":3,"start":"10:30","end":"11:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"},{"branch":"olaya","day":3,"start":"17:30","end":"18:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"olaya","day":3,"start":"19:00","end":"20:00","name":"Body Pump","nameAr":"بودي بمب","coach":"Hiba","coachAr":"هبة"},{"branch":"olaya","day":4,"start":"09:30","end":"10:15","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"olaya","day":4,"start":"11:00","end":"12:00","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Tracy","coachAr":"تريسي"},{"branch":"olaya","day":4,"start":"17:00","end":"18:00","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"olaya","day":4,"start":"18:30","end":"19:30","name":"Antigravity®","nameAr":"أنتي جرافيتي®","coach":"Maha","coachAr":"مها"},{"branch":"olaya","day":4,"start":"20:00","end":"20:45","name":"4D Pro®","nameAr":"4D Pro®","coach":"Marie","coachAr":"ماري"},{"branch":"olaya","day":6,"start":"09:30","end":"10:30","name":"Body Pump","nameAr":"بودي بمب","coach":"Hiba","coachAr":"هبة"},{"branch":"olaya","day":6,"start":"11:00","end":"12:00","name":"Aerial Yoga","nameAr":"يوغا هوائية","coach":"Katrina","coachAr":"كاترينا"},{"branch":"olaya","day":6,"start":"12:30","end":"13:15","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"khobar","day":0,"start":"09:30","end":"10:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":0,"start":"11:00","end":"11:45","name":"HIIT","nameAr":"HIIT","coach":"Marie","coachAr":"ماري"},{"branch":"khobar","day":0,"start":"17:30","end":"18:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"khobar","day":0,"start":"19:00","end":"20:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"khobar","day":1,"start":"09:00","end":"10:00","name":"Body Pump","nameAr":"بودي بمب","coach":"Mona","coachAr":"منى"},{"branch":"khobar","day":1,"start":"10:30","end":"11:30","name":"Antigravity®","nameAr":"أنتي جرافيتي®","coach":"Maha","coachAr":"مها"},{"branch":"khobar","day":1,"start":"18:00","end":"19:00","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"khobar","day":1,"start":"19:30","end":"20:15","name":"4D Pro®","nameAr":"4D Pro®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":2,"start":"09:30","end":"10:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"},{"branch":"khobar","day":2,"start":"17:00","end":"18:00","name":"Aerial Yoga","nameAr":"يوغا هوائية","coach":"Katrina","coachAr":"كاترينا"},{"branch":"khobar","day":2,"start":"18:30","end":"19:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":2,"start":"20:00","end":"20:45","name":"HIIT","nameAr":"HIIT","coach":"Mona","coachAr":"منى"},{"branch":"khobar","day":3,"start":"09:30","end":"10:30","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":3,"start":"11:00","end":"11:45","name":"HIIT","nameAr":"HIIT","coach":"Marie","coachAr":"ماري"},{"branch":"khobar","day":3,"start":"17:30","end":"18:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Manal","coachAr":"منال"},{"branch":"khobar","day":3,"start":"19:00","end":"20:00","name":"Zumba®","nameAr":"زومبا®","coach":"Katrina","coachAr":"كاترينا"},{"branch":"khobar","day":4,"start":"09:00","end":"10:00","name":"Body Pump","nameAr":"بودي بمب","coach":"Mona","coachAr":"منى"},{"branch":"khobar","day":4,"start":"10:30","end":"11:30","name":"Antigravity®","nameAr":"أنتي جرافيتي®","coach":"Maha","coachAr":"مها"},{"branch":"khobar","day":4,"start":"18:00","end":"19:00","name":"Boxing","nameAr":"ملاكمة","coach":"Jojo","coachAr":"جوجو"},{"branch":"khobar","day":4,"start":"19:30","end":"20:15","name":"4D Pro®","nameAr":"4D Pro®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":6,"start":"09:00","end":"10:00","name":"Peak Pilates®","nameAr":"بيك بيلاتس®","coach":"Anna","coachAr":"آنا"},{"branch":"khobar","day":6,"start":"10:30","end":"11:30","name":"Spinning®","nameAr":"سبيننغ®","coach":"Maha","coachAr":"مها"}]};</script>
+  <script src="../js/cms.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/schedule.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+  <!--/@scripts-->
+<script>
+/* review copy: point links set by the page's scripts at this folder's files */
+(function linkFixer(cfg) {
+  function fix(v) {
+    if (!v || v.charAt(0) !== "/" || v.charAt(1) === "/") return v;
+    var m = /^([^?#]*)([^#]*)(.*)$/.exec(v);
+    var p = m[1].replace(/\/+$/, "") || "/";
+    var tail = m[2] + m[3];
+    var r = cfg.redirects[p];
+    if (r) { p = r.path; tail = m[2] + (m[3] || r.hash); }
+    if (cfg.pages[p]) return cfg.root + cfg.pages[p] + tail;
+    if (/^\/(css|js|assets|uploads)\//.test(p)) return cfg.root + p.slice(1) + tail;
+    return v;
+  }
+  function attr(el, name) {
+    var v = el.getAttribute(name);
+    var f = fix(v);
+    if (f !== v) el.setAttribute(name, f);
+  }
+  function sweep(root) {
+    root.querySelectorAll("[href], [src]").forEach(function (el) {
+      if (el.hasAttribute("href")) attr(el, "href");
+      if (el.hasAttribute("src")) attr(el, "src");
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      if (el.getAttribute("href") !== cfg.alt) el.setAttribute("href", cfg.alt);
+    });
+  }
+  sweep(document);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === "attributes") { attr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute("href")) attr(n, "href");
+        if (n.hasAttribute("src")) attr(n, "src");
+        sweep(n);
+      });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["href", "src"] });
+})({"root":"../","alt":"../index.html","pages":{"/":"index.html","/ar":"ar/index.html","/contact":"contact.html","/programs/personal-training":"programs/personal-training.html","/programs/group-exercise":"programs/group-exercise.html","/programs/semi-private":"programs/semi-private.html","/programs/starz":"programs/starz.html","/programs/retreat":"programs/retreat.html","/ar/contact":"ar/contact.html","/ar/programs/personal-training":"ar/programs/personal-training.html","/ar/programs/group-exercise":"ar/programs/group-exercise.html","/ar/programs/semi-private":"ar/programs/semi-private.html","/ar/programs/starz":"ar/programs/starz.html","/ar/programs/retreat":"ar/programs/retreat.html"},"redirects":{}});
+</script>
+</body>
+</html>

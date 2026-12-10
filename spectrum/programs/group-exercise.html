@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Exercise — Spectrum</title>
+  <meta name="description" content="More than 20 classes every week, from high-intensity sessions to gentle reconditioning — all led by Spectrum's certified instructors.">
+
+  <!-- phones: the browser bar takes the page's cream; the page always shows as
+       designed (some phones and apps would otherwise darken it on their own); and
+       phone numbers are linked where the page links them, not guessed at -->
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-spectrum.svg">
+  
+</head>
+<body class="inner">
+
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html#top" class="nav__logo" aria-label="Spectrum home" data-i18n-aria="a11y.home">
+        <img class="nav__logo-img" src="../assets/logo-spectrum.svg" alt="Spectrum" data-i18n-alt="a11y.spectrum">
+      </a>
+      <nav class="nav__links" aria-label="Primary" data-i18n-aria="a11y.navPrimary">
+        <a href="../index.html#philosophy" class="nav__link" data-nav data-i18n="nav.philosophy">Philosophy</a>
+        <a href="../index.html#programs" class="nav__link" data-nav data-i18n="nav.programs">Programs</a>
+        <a href="../index.html#coaches" class="nav__link" data-nav data-i18n="nav.coaches">Coaches</a>
+        <a href="../index.html#schedule" class="nav__link" data-nav data-i18n="nav.schedule">Schedule</a>
+        <a href="../index.html#locations" class="nav__link" data-nav data-i18n="nav.locations">Locations</a>
+      </nav>
+      <div class="nav__actions">
+        <!-- language switch: /ar is this same page in Arabic (js/i18n.js flips it back to English there) -->
+        <a href="../ar/programs/group-exercise.html" class="nav__lang" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+        <!-- opens the branch chooser below (WhatsApp); goes to the booking link instead once the
+             admin has one (js/cms.js). The Contact page is the fallback without JavaScript. -->
+        <a href="../contact.html" class="btn btn--small" data-magnetic data-book>
+          <span class="btn__label" data-i18n="nav.join">Book Now</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <nav class="mmenu__links" aria-label="Mobile" data-i18n-aria="a11y.navMobile">
+      <a href="../index.html#philosophy" class="mmenu__link" data-i18n="nav.philosophy">Philosophy</a>
+      <a href="../index.html#programs" class="mmenu__link" data-i18n="nav.programs">Programs</a>
+      <a href="../index.html#coaches" class="mmenu__link" data-i18n="nav.coaches">Coaches</a>
+      <a href="../index.html#schedule" class="mmenu__link" data-i18n="nav.schedule">Schedule</a>
+      <a href="../index.html#locations" class="mmenu__link" data-i18n="nav.locations">Locations</a>
+      <a href="../ar/programs/group-exercise.html" class="mmenu__link mmenu__link--ar" lang="ar" hreflang="ar" data-lang-switch>العربية</a>
+    </nav>
+    <div class="mmenu__foot">
+      <p data-i18n="mmenu.foot">Riyadh · Khobar</p>
+      <p dir="ltr" data-cms="lo.t1">+966 53 722 2873</p>
+    </div>
+  </div>
+
+  <!-- ══════════ BOOK ON WHATSAPP ══════════ -->
+  <!-- Opened by every [data-book] button (js/main.js). Each row is a WhatsApp chat
+       with one branch; the link is built from that branch's phone number, the one
+       staff edit under Locations. Once the admin has a booking link, the buttons go
+       there instead and this is never shown. -->
+  <dialog class="book" id="bookDialog" aria-labelledby="bookTitle">
+    <div class="book__panel">
+      <button class="book__close" type="button" aria-label="Close" data-i18n-aria="bk.close" data-book-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="book__eyebrow" data-i18n="bk.eyebrow">Book on WhatsApp</p>
+      <h2 class="book__title" id="bookTitle" data-i18n="bk.title">Choose your branch</h2>
+      <p class="book__sub" data-i18n="bk.sub">Pick a branch and we'll open a WhatsApp chat with its team.</p>
+      <ul class="book__list">
+        <li>
+          <a class="book__branch" href="https://wa.me/966537222873" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.qurtoba">Qurtoba</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t1">+966 53 722 2873</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966546831128" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.olaya">Olaya</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t2">+966 54 683 1128</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="book__branch" href="https://wa.me/966552661480" target="_blank" rel="noopener" data-wa>
+            <span class="book__icon" aria-hidden="true"></span>
+            <span class="book__text">
+              <span class="book__name" data-i18n="lo.khobar">Khobar</span>
+              <span class="book__num" dir="ltr" data-cms="lo.t3">+966 55 266 1480</span>
+            </span>
+            <span class="book__go"><span data-i18n="bk.chat">Chat</span><span class="arr" aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  
+  <main id="top">
+
+    <section class="phero">
+      <div class="phero__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container phero__inner">
+        <div class="phero__content">
+          <a class="phero__back" href="../index.html#programs" data-hero-fade><span class="arr arr--back" aria-hidden="true">←</span>All programs</a>
+          <p class="section-head__eyebrow" data-hero-fade>Programs · 02</p>
+          <h1 class="phero__title" data-hero-fade>Group Exercise</h1>
+          <p class="phero__lead" data-hero-fade>More than 20 classes every week, from high-intensity sessions to gentle reconditioning — all led by Spectrum's certified instructors.</p>
+          <div class="phero__cta" data-hero-fade>
+            <a href="../contact.html?interest=group-exercise" class="btn btn--gradient" data-magnetic>
+              <span class="btn__label">Enquire now</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="../index.html#schedule" class="btn btn--ghost" data-magnetic>
+              <span class="btn__label">See the schedule</span>
+            </a>
+          </div>
+        </div>
+        <div class="phero__poster" data-hero-fade aria-hidden="true">
+          <div class="card__bg card__bg--2"></div>
+          <span class="phero__num">02</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec has-halo">
+      <div class="halo" aria-hidden="true"><span class="halo__orb halo__orb--a"></span><span class="halo__orb halo__orb--b"></span><span class="halo__orb halo__orb--c"></span><span class="halo__orb halo__orb--d"></span></div>
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">Your experience</p>
+          <h2 class="section-head__title"><span>What to</span> <span class="u-serif-italic u-gradient">expect.</span></h2>
+        </header>
+        <div class="pillars">
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--flame" aria-hidden="true"></div>
+            <span class="pillar__index">01</span>
+            <h3 class="pillar__title">Something for every day</h3>
+            <p class="pillar__text">Ride, lift, box, dance or stretch. Choose the pace that matches your energy today.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--crimson" aria-hidden="true"></div>
+            <span class="pillar__index">02</span>
+            <h3 class="pillar__title">Energy you can feel</h3>
+            <p class="pillar__text">Music, movement and a room full of women pushing forward together.</p>
+          </article>
+          <article class="pillar" data-reveal-child>
+            <div class="pillar__glow pillar__glow--amber" aria-hidden="true"></div>
+            <span class="pillar__index">03</span>
+            <h3 class="pillar__title">Included in membership</h3>
+            <p class="pillar__text">Group classes are included in your Spectrum membership.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container pabout" data-reveal>
+        <div class="pabout__text">
+          <p class="section-head__eyebrow">About the program</p>
+          <p class="pabout__body">Group exercise is the heartbeat of Spectrum. The weekly timetable ranges from Spinning® rides and boxing to Pilates, yoga and dance-based classes, so there is always a session to suit your level and your mood. New to a class? Arrive a few minutes early and your instructor will help you set up.</p>
+        </div>
+        <ul class="chips"><li>Spinning®</li><li>Peak Pilates®</li><li>Antigravity®</li><li>Aerial Yoga</li><li>Boxing</li><li>Zumba®</li><li>4D Pro®</li><li>HIIT</li><li>Piloxing</li><li>Body Pump</li></ul>
+      </div>
+    </section>
+
+    <section class="pcta">
+      <div class="pcta__aurora" aria-hidden="true"><div class="aurora aurora--1"></div><div class="aurora aurora--3"></div></div>
+      <div class="container pcta__inner" data-reveal>
+        <h2 class="pcta__title"><span>Ready to</span> <span class="u-serif-italic u-gradient">begin?</span></h2>
+        <p class="pcta__sub">Talk to our team — we'll help you find the right place to start.</p>
+        <div class="pcta__actions">
+          <a href="../contact.html?interest=group-exercise" class="btn btn--gradient btn--large" data-magnetic>
+            <span class="btn__label">Enquire now</span><svg viewBox="0 0 16 16" class="btn__icon" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="tel:+966537222873" class="btn btn--ghost">
+            <span class="btn__label">Call Qurtoba</span>
+          </a>
+          <a href="tel:+966546831128" class="btn btn--ghost">
+            <span class="btn__label">Call Olaya</span>
+          </a>
+          <a href="tel:+966552661480" class="btn btn--ghost">
+            <span class="btn__label">Call Khobar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--tint">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__eyebrow">Keep exploring</p>
+          <h2 class="section-head__title"><span>More</span> <span class="u-serif-italic u-gradient">programs.</span></h2>
+        </header>
+        <div class="bento bento--row">
+          <a href="semi-private.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--3" aria-hidden="true"></div>
+            <span class="card__num">03</span>
+            <div class="card__body">
+              <h3 class="card__title">Semi-Private</h3>
+              <p class="card__text">Intimate sessions for two to four — personal attention, shared momentum.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="starz.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--5" aria-hidden="true"></div>
+            <span class="card__num">04</span>
+            <div class="card__body">
+              <h3 class="card__title">Starz</h3>
+              <p class="card__text">Where girls shine — movement, confidence and joy for the youngest members.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="retreat.html" class="card" data-reveal-child>
+            <div class="card__bg card__bg--6" aria-hidden="true"></div>
+            <span class="card__num">05</span>
+            <div class="card__body">
+              <h3 class="card__title">Retreat</h3>
+              <p class="card__text">Step away from the everyday. Restore, reconnect and return radiant.</p>
+              <span class="card__cta"><span>Discover</span><span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__watermark" aria-hidden="true">Spectrum</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logochip">
+          <img src="../assets/logo.svg" alt="VOG Coiffure &amp; Spectrum" data-i18n-alt="a11y.logo">
+        </span>
+        <p class="footer__mission" data-cms="ft.mission">
+          A women &amp; girls wellness center in Saudi Arabia, devoted to
+          fitness, nutrition and beauty.
+        </p>
+        <a class="footer__ig" href="https://www.instagram.com/spectrum4women" target="_blank" rel="noopener" data-magnetic data-cms-href="ft.igUrl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr" data-cms="ft.igHandle">@spectrum4women</span>
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Footer — Explore" data-i18n-aria="a11y.footExplore">
+        <h4 data-i18n="ft.explore">Explore</h4>
+        <a href="../index.html#philosophy" data-i18n="nav.philosophy">Philosophy</a>
+        <a href="../index.html#programs" data-i18n="nav.programs">Programs</a>
+        <a href="../index.html#coaches" data-i18n="nav.coaches">Coaches</a>
+        <a href="../index.html#schedule" data-i18n="nav.schedule">Schedule</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer — Visit" data-i18n-aria="a11y.footVisit">
+        <h4 data-i18n="ft.visit">Visit</h4>
+        <a href="../index.html#locations" data-i18n="lo.qurtoba">Qurtoba</a>
+        <a href="../index.html#locations" data-i18n="lo.olaya">Olaya</a>
+        <a href="../index.html#locations" data-i18n="lo.khobar">Khobar</a>
+        <a href="../index.html#locations" data-i18n="ft.malqa">Al Malqa — soon</a>
+        <a href="../index.html#locations" data-i18n="ft.ahsa">Al-Ahsa — soon</a>
+        <a href="../contact.html" data-i18n="ft.contact" data-i18n-href="href.contact">Contact</a>
+      </nav>
+      <div class="footer__col">
+        <h4 data-i18n="ft.hours">Hours</h4>
+        <p data-i18n="ft.h1">Sun – Thu · 9 AM – 9 PM</p>
+        <p data-i18n="ft.h2">Sat · 9 AM – 2 PM</p>
+        <p class="footer__muted" data-i18n="ft.h3">Fri · Closed</p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p data-i18n="ft.copy">© 2026 Spectrum Wellness Center. All rights reserved.</p>
+      <p class="footer__muted" data-i18n="ft.place">Riyadh &amp; Khobar, Saudi Arabia</p>
+    </div>
+  </footer>
+  
+
+  <script>window.__ALT__ = "/ar/programs/group-exercise"; window.__CMS__ = {"hero.eyebrow":"Women's Wellness Center","hero.title1":"Become your most","hero.title2":"radiant self.","hero.sub":"Saudi Arabia's premier wellness destination for women & girls — uniting fitness, nutrition and beauty under one luminous roof.","hero.cta1":"Begin Your Journey","hero.cta2":"Our Philosophy","deck.img1":"../uploads/hero-1-coaching.jpg","deck.cap1":"Strength & grace","deck.img2":"../uploads/hero-2-training.jpg","deck.cap2":"Train with heart","deck.img3":"../uploads/hero-3-studio.jpg","deck.cap3":"The Spectrum floor","deck.img4":"../uploads/hero-4-center.jpg","deck.cap4":"Where women shine","ph.sub":"We believe that when a woman is given the right care and education, she emerges healthier, happier and more beautiful — at any age.","ph.p1Title":"Fitness","ph.p1Text":"Personal training, group exercise and semi-private sessions across 15+ disciplines — from Spinning® and Pilates to Antigravity® and boxing.","ph.p2Title":"Nutrition","ph.p2Text":"Guidance that nourishes from within — education, habit design and personal care plans built around your goals and your life.","ph.p3Title":"Beauty","ph.p3Text":"Confidence, self-esteem and radiance — because well-being is as much about how you feel as how you move.","st.v1":"25","st.l1":"Years of expertise","st.v2":"9","st.l2":"Expert coaches","st.v3":"15","st.l3":"Disciplines","st.v4":"3","st.l4":"Locations in the Kingdom","pr.t1":"Personal Training","pr.x1":"One-to-one coaching sculpted around your body, your pace and your ambition.","pr.t2":"Group Exercise","pr.x2":"Energy that multiplies — Spinning®, Zumba®, boxing, yoga and more.","pr.t3":"Semi-Private","pr.x3":"Intimate sessions for two to four — personal attention, shared momentum.","pr.t5":"Starz","pr.x5":"Where girls shine — movement, confidence and joy for the youngest members.","pr.t6":"Retreat","pr.x6":"Step away from the everyday. Restore, reconnect and return radiant.","co.n1":"Tracy","co.r1":"Peak Pilates® Master Instructor","co.b1":"A pioneer of women's fitness in KSA with 25+ years of experience. Master Instructor in Spinning®, Peak Pilates® and Antigravity®.","co.n2":"Anna","co.r2":"Rhythmic Gymnastics · Pilates","co.b2":"Classical dance and choreography trainer. Pilates Mat I–III, Reformer, Suspension Training and 4D Pro® instructor.","co.n3":"Hiba","co.r3":"Group Fitness Specialist","co.b3":"canfitpro certified. Spinning, Boxercise, Body Pump, Body Combat, Grit, Zumba®, Piloxing, YogaFit and 4D Pro®.","co.n4":"Jojo","co.r4":"Boxing · Aerobics","co.b4":"A decade in health and wellness, from kids to seniors. Certified Pilates, YogaFit, Spinning, Antigravity® and 4D Pro®.","co.n5":"Manal","co.r5":"Physical Therapist · Spinning® L3","co.b5":"Upbeat, rhythmic rides full of power and energy. Certified Fitness Instructor Specialist, 4D PRO® and Peak Pilates® Mat.","co.n6":"Katrina","co.r6":"Zumba® · Aerial Specialist","co.b6":"Zumba® family, Spinning, Queenax, 4D Pro®, Antigravity® Fun & Kids, Aerial Yoga, HIIT, kickboxing and bootcamp.","co.n7":"Maha","co.r7":"Spinning · Pilates · Antigravity®","co.b7":"15 years of fitness training. Her mission: motivating women toward a healthy, balanced life through movement.","co.n8":"Marie","co.r8":"Fitness Instructor · PT","co.b8":"Teaching with passion — motivating members on how important it is to get fit, and stay fit.","co.n9":"Mona","co.r9":"Strength · Conditioning","co.b9":"Full-body toning, agility and sports conditioning. canfitpro FIS & PT, Zumba® certified ZIN member.","lo.a1":"Said Ibn Zayd Rd, Riyadh 13244","lo.t1":"+966 53 722 2873","lo.a2":"Behind Jarir Bookstore, Olaya Street, Riyadh","lo.t2":"+966 54 683 1128","hr.d1":"Sunday — Thursday","hr.t1":"9:00 AM — 9:00 PM","hr.d2":"Saturday","hr.t2":"9:00 AM — 2:00 PM","hr.d3":"Friday","hr.t3":"Closed","ft.mission":"A women & girls wellness center in Saudi Arabia, devoted to fitness, nutrition and beauty.","ft.igHandle":"@spectrum4women","ft.igUrl":"https://www.instagram.com/spectrum4women","pp1.lead":"One coach, one client, one plan. Personal training at Spectrum is built for women with a specific goal — or a past injury they want to work through with care.","pp1.h1t":"Built around you","pp1.h1x":"Your coach designs every session around your goal, your body and your pace — and adjusts as you progress.","pp1.h2t":"Focused coaching","pp1.h2x":"Full attention on your form and technique, so you can take on more advanced exercises with confidence.","pp1.h3t":"Strength that lasts","pp1.h3x":"Strength-led training with lower repetition ranges, for results you can feel in everyday life.","pp1.about":"Personal training is the most direct route to a specific result. It suits members who want to build real strength, return to movement after an injury, or simply prefer the focus of working one-to-one. Tell us what you want to achieve and we will match you with the right coach.","pp1.tags":"Strength, Technique, Post-injury training, One-to-one, Goal setting","pp2.lead":"More than 20 classes every week, from high-intensity sessions to gentle reconditioning — all led by Spectrum's certified instructors.","pp2.h1t":"Something for every day","pp2.h1x":"Ride, lift, box, dance or stretch. Choose the pace that matches your energy today.","pp2.h2t":"Energy you can feel","pp2.h2x":"Music, movement and a room full of women pushing forward together.","pp2.h3t":"Included in membership","pp2.h3x":"Group classes are included in your Spectrum membership.","pp2.about":"Group exercise is the heartbeat of Spectrum. The weekly timetable ranges from Spinning® rides and boxing to Pilates, yoga and dance-based classes, so there is always a session to suit your level and your mood. New to a class? Arrive a few minutes early and your instructor will help you set up.","pp2.tags":"Spinning®, Peak Pilates®, Antigravity®, Aerial Yoga, Boxing, Zumba®, 4D Pro®, HIIT, Piloxing, Body Pump","pp3.lead":"Small groups of two to four, for members who want closer coaching without losing the energy of training together.","pp3.h1t":"Personal attention","pp3.h1x":"With only a few of you in the room, your coach can correct, adapt and progress each person.","pp3.h2t":"Shared momentum","pp3.h2x":"Train alongside friends or meet new ones — the group keeps you coming back.","pp3.h3t":"For members","pp3.h3x":"Semi-private sessions are open to Spectrum members for a small additional fee.","pp3.about":"Semi-private training sits between a group class and personal training. You get a programme with clear progression and a coach who knows your name and your goals, while sharing the session — and the motivation — with a small group. Ask our team which semi-private sessions are running this month.","pp3.tags":"Small groups, Technique, Progression, Members","pp5.lead":"A movement programme for girls aged 6 to 16 — building confidence, posture and joy in a safe, nurturing space.","pp5.h1t":"Many ways to move","pp5.h1x":"Ballet, hip hop, Zumba®, Antigravity® and karate, taught by qualified instructors.","pp5.h2t":"Confidence first","pp5.h2x":"Every class is designed to build self-esteem as much as skill.","pp5.h3t":"A stage of their own","pp5.h3x":"An annual recital lets family and friends watch the girls perform.","pp5.about":"Starz gives girls a place of their own outside school. Classes blend classical preparation and good posture with the fun of dance and martial arts, in an environment that is supportive and safe. Girls make friends, discover what their bodies can do, and grow in confidence along the way.","pp5.tags":"Ages 6–16, Ballet, Hip hop, Zumba®, Antigravity®, Karate","pp6.lead":"Step out of the everyday. The Retreat brings together treatments for face and body, delivered by a professionally trained team.","pp6.h1t":"Facial treatments","pp6.h1x":"Care that restores brightness and leaves your skin feeling renewed.","pp6.h2t":"Body treatments","pp6.h2x":"Unwind, release tension and reconnect with your body.","pp6.h3t":"Hair removal","pp6.h3x":"Professional, comfortable treatments from an experienced team.","pp6.about":"The Retreat is the calm side of Spectrum — a place to care for mind, body and soul. Our therapists draw on techniques from around the world to create an experience that is as restoring as it is indulgent. Contact us to ask about treatments and availability.","pp6.tags":"Facials, Body treatments, Hair removal, Relaxation","ct.lead":"Questions about membership, classes or coaching? Send us a message or call your nearest location — we would love to hear from you.","hero.cities":"Riyadh, Khobar","lo.a3":"7484 Imam Ahmad bin Hambal St, Qurtoba, Al Khobar 34235","lo.t3":"+966 55 266 1480","lo.a4":"Al Malqa, Riyadh","ld.years":"25","co.i1":"","co.i2":"","co.i3":"","co.i4":"","co.i5":"","co.i6":"","co.i7":"","co.i8":"","co.i9":"","lo.a5":"Al-Ahsa, Eastern Province","bk.url":"","sd.sub":"Choose your branch and your day to see what's on.","sd.cta":"Book Your Class"};</script>
+  <script src="../js/cms.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/schedule.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+  
+<script>
+/* review copy: point links set by the page's scripts at this folder's files */
+(function linkFixer(cfg) {
+  function fix(v) {
+    if (!v || v.charAt(0) !== "/" || v.charAt(1) === "/") return v;
+    var m = /^([^?#]*)([^#]*)(.*)$/.exec(v);
+    var p = m[1].replace(/\/+$/, "") || "/";
+    var tail = m[2] + m[3];
+    var r = cfg.redirects[p];
+    if (r) { p = r.path; tail = m[2] + (m[3] || r.hash); }
+    if (cfg.pages[p]) return cfg.root + cfg.pages[p] + tail;
+    if (/^\/(css|js|assets|uploads)\//.test(p)) return cfg.root + p.slice(1) + tail;
+    return v;
+  }
+  function attr(el, name) {
+    var v = el.getAttribute(name);
+    var f = fix(v);
+    if (f !== v) el.setAttribute(name, f);
+  }
+  function sweep(root) {
+    root.querySelectorAll("[href], [src]").forEach(function (el) {
+      if (el.hasAttribute("href")) attr(el, "href");
+      if (el.hasAttribute("src")) attr(el, "src");
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      if (el.getAttribute("href") !== cfg.alt) el.setAttribute("href", cfg.alt);
+    });
+  }
+  sweep(document);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === "attributes") { attr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute("href")) attr(n, "href");
+        if (n.hasAttribute("src")) attr(n, "src");
+        sweep(n);
+      });
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["href", "src"] });
+})({"root":"../","alt":"../ar/programs/group-exercise.html","pages":{"/":"index.html","/ar":"ar/index.html","/contact":"contact.html","/programs/personal-training":"programs/personal-training.html","/programs/group-exercise":"programs/group-exercise.html","/programs/semi-private":"programs/semi-private.html","/programs/starz":"programs/starz.html","/programs/retreat":"programs/retreat.html","/ar/contact":"ar/contact.html","/ar/programs/personal-training":"ar/programs/personal-training.html","/ar/programs/group-exercise":"ar/programs/group-exercise.html","/ar/programs/semi-private":"ar/programs/semi-private.html","/ar/programs/starz":"ar/programs/starz.html","/ar/programs/retreat":"ar/programs/retreat.html"},"redirects":{}});
+</script>
+</body>
+</html>
