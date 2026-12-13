@@ -51,6 +51,16 @@
     }
   });
 
+  /* an email address as a mail link (the footer's Join us link): hidden while the field is empty */
+  document.querySelectorAll("[data-cms-mailto]").forEach((el) => {
+    const v = get(el.getAttribute("data-cms-mailto"));
+    if (v === null) return;
+    const address = v.trim();
+    const ok = /^[^\s@<>"',;:]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(address);
+    if (ok) el.setAttribute("href", "mailto:" + address);
+    el.hidden = !ok;
+  });
+
   /* comma-separated list → the words a [data-flip] element cycles through */
   document.querySelectorAll("[data-cms-list]").forEach((el) => {
     const v = get(el.getAttribute("data-cms-list"));
